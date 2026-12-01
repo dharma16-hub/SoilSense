@@ -1,0 +1,20 @@
+SoilSense Bio knowledgebase (the CSV files in this folder)
+Copyright (c) 2026 Dharmarajan Selvaraj
+
+Licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt these files for any purpose, provided you give
+appropriate credit ("SoilSense Bio knowledgebase, Dharmarajan Selvaraj"),
+link to the licence, and indicate if changes were made.
+
+What this licence covers: the selection, structure, grading, rules,
+summaries and translations made for this project.
+
+What it does not cover: the cited studies, reference standards and survey
+reports themselves. They remain the work of their authors and publishers.
+Each row names its source (study_id, source_id, doi, url); cite those
+sources directly when you rely on their findings.
+
+The Kannada and Tamil text is an unreviewed first draft. Nothing here is
+agronomic advice.

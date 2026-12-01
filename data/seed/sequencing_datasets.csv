@@ -1,0 +1,3 @@
+accession,archive,marker,linked_study_id,description,status,notes
+PRJEB88143,ENA/NCBI,16S;ITS,S005,"Natural vs conventional farming, turmeric (Gujarat)",selected_for_pipeline,"Primary dataset for the hackathon pipeline: same study provides soil chemistry, enzymes and yield, so microbial results can be read against measured outcomes. Confirm primers and run layout from the run table before processing."
+PRJNA841470,NCBI SRA,to_confirm,,"Indian organic vs conventional farming (from project plan)",candidate,"Linked publication and marker gene not yet confirmed. Check BioProject page before use. Never pooled with PRJEB88143 for statistics."

@@ -1,0 +1,32 @@
+parameter,unit,class,min,max,label_en,label_kn,label_ta,source_id
+ph,pH units,strongly_acidic,0,5.5,Strongly acidic,ಬಲವಾದ ಆಮ್ಲೀಯ,கடும் அமிலத்தன்மை,REF_PH
+ph,pH units,acidic,5.5,6.5,Acidic,ಆಮ್ಲೀಯ,அமிலத்தன்மை,REF_PH
+ph,pH units,neutral,6.5,7.5,Neutral,ತಟಸ್ಥ,நடுநிலை,REF_PH
+ph,pH units,alkaline,7.5,8.5,Alkaline,ಕ್ಷಾರೀಯ,காரத்தன்மை,REF_PH
+ph,pH units,strongly_alkaline,8.5,14,Strongly alkaline (sodicity risk),ಬಲವಾದ ಕ್ಷಾರೀಯ,கடும் காரத்தன்மை (களர் அபாயம்),REF_PH
+ec,dS/m,normal,0,4,Normal,ಸಾಮಾನ್ಯ,இயல்பு,REF_SHC
+ec,dS/m,saline,4,1000,Saline,ಲವಣಯುಕ್ತ,உவர்ப்பு,REF_SHC
+oc,%,low,0,0.5,Low,ಕಡಿಮೆ,குறைவு,REF_SHC
+oc,%,medium,0.5,0.75,Medium,ಮಧ್ಯಮ,நடுத்தரம்,REF_SHC
+oc,%,high,0.75,100,High,ಹೆಚ್ಚು,அதிகம்,REF_SHC
+n,kg/ha,low,0,280,Low,ಕಡಿಮೆ,குறைவு,REF_SHC
+n,kg/ha,medium,280,560,Medium,ಮಧ್ಯಮ,நடுத்தரம்,REF_SHC
+n,kg/ha,high,560,100000,High,ಹೆಚ್ಚು,அதிகம்,REF_SHC
+p,kg/ha,low,0,10,Low,ಕಡಿಮೆ,குறைவு,REF_SHC
+p,kg/ha,medium,10,25,Medium,ಮಧ್ಯಮ,நடுத்தரம்,REF_SHC
+p,kg/ha,high,25,100000,High,ಹೆಚ್ಚು,அதிகம்,REF_SHC
+k,kg/ha,low,0,120,Low,ಕಡಿಮೆ,குறைவு,REF_SHC
+k,kg/ha,medium,120,280,Medium,ಮಧ್ಯಮ,நடுத்தரம்,REF_SHC
+k,kg/ha,high,280,100000,High,ಹೆಚ್ಚು,அதிகம்,REF_SHC
+s,mg/kg,deficient,0,10,Deficient,ಕೊರತೆ,பற்றாக்குறை,REF_SHC
+s,mg/kg,sufficient,10,100000,Sufficient,ಸಾಕಷ್ಟು,போதுமானது,REF_SHC
+zn,mg/kg,deficient,0,0.6,Deficient,ಕೊರತೆ,பற்றாக்குறை,REF_DTPA
+zn,mg/kg,sufficient,0.6,100000,Sufficient,ಸಾಕಷ್ಟು,போதுமானது,REF_DTPA
+fe,mg/kg,deficient,0,4.5,Deficient,ಕೊರತೆ,பற்றாக்குறை,REF_DTPA
+fe,mg/kg,sufficient,4.5,100000,Sufficient,ಸಾಕಷ್ಟು,போதுமானது,REF_DTPA
+mn,mg/kg,deficient,0,2.0,Deficient,ಕೊರತೆ,பற்றாக்குறை,REF_DTPA
+mn,mg/kg,sufficient,2.0,100000,Sufficient,ಸಾಕಷ್ಟು,போதுமானது,REF_DTPA
+cu,mg/kg,deficient,0,0.2,Deficient,ಕೊರತೆ,பற்றாக்குறை,REF_DTPA
+cu,mg/kg,sufficient,0.2,100000,Sufficient,ಸಾಕಷ್ಟು,போதுமானது,REF_DTPA
+b,mg/kg,deficient,0,0.5,Deficient,ಕೊರತೆ,பற்றாக்குறை,REF_B
+b,mg/kg,sufficient,0.5,100000,Sufficient,ಸಾಕಷ್ಟು,போதுமானது,REF_B

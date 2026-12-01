@@ -1,0 +1,13 @@
+crop_id,name_en,name_kn,name_ta,crop_type,is_legume,seasons
+turmeric,Turmeric,ಅರಿಶಿನ,மஞ்சள்,spice,0,Kharif (long duration)
+ragi,Finger millet (Ragi),ರಾಗಿ,கேழ்வரகு,millet,0,Kharif;Rabi
+jowar,Sorghum (Jowar),ಜೋಳ,சோளம்,millet,0,Kharif;Rabi
+paddy,Paddy (Rice),ಭತ್ತ,நெல்,cereal,0,Kharif;Summer
+maize,Maize,ಮೆಕ್ಕೆಜೋಳ,மக்காச்சோளம்,cereal,0,Kharif;Rabi
+groundnut,Groundnut,ಶೇಂಗಾ,நிலக்கடலை,oilseed,1,Kharif;Summer
+redgram,Red gram (Tur),ತೊಗರಿ,துவரை,pulse,1,Kharif
+bengalgram,Bengal gram (Chickpea),ಕಡಲೆ,கொண்டைக்கடலை,pulse,1,Rabi
+fieldbean,Field bean (Avare),ಅವರೆ,அவரை,pulse,1,Kharif;Rabi
+tomato,Tomato,ಟೊಮೆಟೊ,தக்காளி,vegetable,0,All seasons
+cotton,Cotton,ಹತ್ತಿ,பருத்தி,fibre,0,Kharif
+sugarcane,Sugarcane,ಕಬ್ಬು,கரும்பு,cash,0,Annual

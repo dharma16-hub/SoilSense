@@ -1,0 +1,36 @@
+practice_id,condition,priority,rationale_en,rationale_kn,rationale_ta
+VERMICOMPOST,OC_LOW,1,Adds stable organic matter to soil that tested low in organic carbon.,ಕಡಿಮೆ ಸಾವಯವ ಇಂಗಾಲವಿರುವ ಮಣ್ಣಿಗೆ ಸ್ಥಿರ ಸಾವಯವ ಪದಾರ್ಥ ಸೇರಿಸುತ್ತದೆ.,அங்கக கரிமம் குறைவாகக் காட்டிய மண்ணுக்கு நிலையான அங்ககப் பொருளைச் சேர்க்கிறது.
+FYM_COMPOST,OC_LOW,1,Builds organic carbon over seasons; the most widely available organic input.,ಋತುಗಳಲ್ಲಿ ಸಾವಯವ ಇಂಗಾಲ ಹೆಚ್ಚಿಸುತ್ತದೆ; ಸುಲಭವಾಗಿ ಲಭ್ಯ.,பருவங்கள்தோறும் அங்கக கரிமத்தை உயர்த்துகிறது; மிகப் பரவலாகக் கிடைக்கும் அங்கக இடுபொருள்.
+GREEN_MANURE,OC_LOW,1,Adds fresh biomass that soil organisms convert into organic matter.,ಹೊಸ ಜೈವಿಕ ದ್ರವ್ಯ ಸೇರಿಸುತ್ತದೆ.,மண் உயிரினங்கள் அங்ககப் பொருளாக மாற்றும் புதிய உயிர்ப்பொருளைச் சேர்க்கிறது.
+COVER_CROP_ROTATION,OC_LOW,2,Keeps living roots in the soil and adds residues between main crops.,ಮುಖ್ಯ ಬೆಳೆಗಳ ನಡುವೆ ಜೀವಂತ ಬೇರುಗಳನ್ನು ಉಳಿಸುತ್ತದೆ.,"மண்ணில் உயிருள்ள வேர்களை வைத்திருந்து, முதன்மைப் பயிர்களுக்கு இடையே கழிவுகளைச் சேர்க்கிறது."
+MULCH,OC_LOW,2,Residues on the surface feed decomposers and protect soil.,ಮೇಲ್ಮೈ ಉಳಿಕೆಗಳು ಮಣ್ಣನ್ನು ರಕ್ಷಿಸುತ್ತವೆ.,மேற்பரப்பில் உள்ள கழிவுகள் மட்கச்செய்யும் உயிரினங்களுக்கு உணவளித்து மண்ணைப் பாதுகாக்கின்றன.
+JEEVAMRUTHA,OC_LOW,3,May stimulate microbial activity when used together with organic matter additions.,ಸಾವಯವ ಪದಾರ್ಥದೊಂದಿಗೆ ಬಳಸಿದಾಗ ಸೂಕ್ಷ್ಮಜೀವಿ ಚಟುವಟಿಕೆ ಹೆಚ್ಚಿಸಬಹುದು.,அங்ககப் பொருள் சேர்ப்புடன் பயன்படுத்தும்போது நுண்ணுயிர் செயல்பாட்டைத் தூண்டலாம்.
+MULCH,OC_MEDIUM,2,Helps maintain organic carbon that is currently at a medium level.,ಮಧ್ಯಮ ಮಟ್ಟದ ಸಾವಯವ ಇಂಗಾಲ ಉಳಿಸಲು ಸಹಾಯ.,தற்போது நடுத்தர அளவில் உள்ள அங்கக கரிமத்தைத் தக்கவைக்க உதவுகிறது.
+COVER_CROP_ROTATION,OC_MEDIUM,2,Helps maintain and slowly build organic carbon.,ಸಾವಯವ ಇಂಗಾಲ ಉಳಿಸಿ ನಿಧಾನವಾಗಿ ಹೆಚ್ಚಿಸುತ್ತದೆ.,அங்கக கரிமத்தைத் தக்கவைத்து மெதுவாக உயர்த்த உதவுகிறது.
+FYM_COMPOST,OC_MEDIUM,2,Regular additions help move organic carbon from medium towards high.,ನಿಯಮಿತ ಬಳಕೆ ಸಾವಯವ ಇಂಗಾಲ ಹೆಚ್ಚಿಸುತ್ತದೆ.,தொடர்ந்து இடுவது அங்கக கரிமத்தை நடுத்தர நிலையிலிருந்து உயர் நிலைக்குக் கொண்டுசெல்ல உதவுகிறது.
+BIOFERT_N,N_LOW,1,Adds biologically fixed nitrogen for non-legume crops.,ದ್ವಿದಳವಲ್ಲದ ಬೆಳೆಗಳಿಗೆ ಜೈವಿಕ ಸಾರಜನಕ ಒದಗಿಸುತ್ತದೆ.,பயறுவகை அல்லாத பயிர்களுக்கு உயிரியல் முறையில் நிலைநிறுத்தப்பட்ட நைட்ரஜனைச் சேர்க்கிறது.
+RHIZOBIUM,N_LOW,1,Your crop is a legume: the right Rhizobium strain lets it fix its own nitrogen.,ನಿಮ್ಮ ಬೆಳೆ ದ್ವಿದಳ: ಸರಿಯಾದ ರೈಜೋಬಿಯಂ ತಳಿ ತನ್ನದೇ ಸಾರಜನಕ ಸ್ಥಿರೀಕರಿಸಲು ಸಹಾಯ.,உங்கள் பயிர் ஒரு பயறுவகை: சரியான ரைசோபியம் ரகம் அது தனக்கான நைட்ரஜனைத் தானே நிலைநிறுத்த உதவும்.
+GREEN_MANURE,N_LOW,1,Legume green manures add nitrogen when incorporated.,ದ್ವಿದಳ ಹಸಿರೆಲೆ ಗೊಬ್ಬರ ಸಾರಜನಕ ಸೇರಿಸುತ್ತದೆ.,பயறுவகைப் பசுந்தாள் உரங்களை மண்ணில் மடக்கி உழும்போது நைட்ரஜன் சேர்கிறது.
+INM,N_LOW,1,"Low nitrogen may still need a soil-test-based mineral dose, partly replaced by organic sources.",ಕಡಿಮೆ ಸಾರಜನಕಕ್ಕೆ ಮಣ್ಣು ಪರೀಕ್ಷೆ ಆಧಾರಿತ ಪ್ರಮಾಣ ಬೇಕಾಗಬಹುದು.,குறைந்த நைட்ரஜனுக்கு இன்னும் மண் பரிசோதனை அடிப்படையிலான கனிம உர அளவு தேவைப்படலாம்; அதன் ஒரு பகுதியை அங்கக மூலங்களால் மாற்றலாம்.
+COVER_CROP_ROTATION,N_LOW,2,A pulse in the rotation leaves nitrogen-rich residues.,ಬೆಳೆ ಪರಿವರ್ತನೆಯಲ್ಲಿ ಬೇಳೆಕಾಳು ಸಾರಜನಕ ಉಳಿಸುತ್ತದೆ.,சுழற்சியில் ஒரு பயறுவகைப் பயிர் நைட்ரஜன் நிறைந்த கழிவுகளை விட்டுச்செல்கிறது.
+JEEVAMRUTHA,N_LOW,3,Studied as a nitrogen-supporting input in organic systems; evidence is limited.,ಸಾವಯವ ಪದ್ಧತಿಯಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಲಾಗಿದೆ; ಪುರಾವೆ ಸೀಮಿತ.,அங்கக முறைகளில் நைட்ரஜனுக்கு உதவும் இடுபொருளாக ஆய்வு செய்யப்பட்டுள்ளது; சான்றுகள் குறைவு.
+PSB,P_LOW,1,Can release phosphorus that is bound in the soil.,ಮಣ್ಣಿನಲ್ಲಿ ಬಂಧಿತ ರಂಜಕ ಬಿಡುಗಡೆ ಮಾಡಬಹುದು.,மண்ணில் பிணைக்கப்பட்டுள்ள மணிச்சத்தை விடுவிக்கலாம்.
+AMF,P_LOW,1,Extends roots to take up more phosphorus.,ಹೆಚ್ಚು ರಂಜಕ ಹೀರಲು ಬೇರು ವ್ಯಾಪ್ತಿ ಹೆಚ್ಚಿಸುತ್ತದೆ.,அதிக மணிச்சத்தை உறிஞ்ச வேர்களின் எல்லையை விரிவுபடுத்துகிறது.
+INM,P_LOW,1,Very low phosphorus may still need a soil-test-based P source.,ಅತಿ ಕಡಿಮೆ ರಂಜಕಕ್ಕೆ ರಂಜಕ ಮೂಲ ಬೇಕಾಗಬಹುದು.,மிகக் குறைந்த மணிச்சத்துக்கு இன்னும் மண் பரிசோதனை அடிப்படையிலான P மூலம் தேவைப்படலாம்.
+VERMICOMPOST,P_LOW,2,Supplies some phosphorus and supports P-cycling microbes.,ಸ್ವಲ್ಪ ರಂಜಕ ಒದಗಿಸುತ್ತದೆ.,"சிறிது மணிச்சத்தை வழங்கி, P சுழற்சி நுண்ணுயிரிகளுக்கு உதவுகிறது."
+KSB,K_LOW,1,Can release potassium from soil minerals.,ಮಣ್ಣಿನ ಖನಿಜಗಳಿಂದ ಪೊಟ್ಯಾಷ್ ಬಿಡುಗಡೆ ಮಾಡಬಹುದು.,மண் கனிமங்களிலிருந்து சாம்பல்சத்தை விடுவிக்கலாம்.
+FYM_COMPOST,K_LOW,2,Manure and crop residues return potassium to the soil.,ಗೊಬ್ಬರ ಮತ್ತು ಉಳಿಕೆಗಳು ಪೊಟ್ಯಾಷ್ ಹಿಂತಿರುಗಿಸುತ್ತವೆ.,எருவும் பயிர்க் கழிவுகளும் சாம்பல்சத்தை மண்ணுக்குத் திருப்பித் தருகின்றன.
+INM,K_LOW,1,Low potassium may still need a soil-test-based K source.,ಕಡಿಮೆ ಪೊಟ್ಯಾಷ್‌ಗೆ ಪೊಟ್ಯಾಷ್ ಮೂಲ ಬೇಕಾಗಬಹುದು.,குறைந்த சாம்பல்சத்துக்கு இன்னும் மண் பரிசோதனை அடிப்படையிலான K மூலம் தேவைப்படலாம்.
+LIME,PH_STRONG_ACIDIC,1,Strongly acidic soil limits nutrient availability and many beneficial bacteria.,ಬಲವಾದ ಆಮ್ಲೀಯತೆ ಪೋಷಕಾಂಶ ಲಭ್ಯತೆ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ.,கடும் அமில மண் ஊட்டச்சத்துக் கிடைப்பையும் பல நன்மை தரும் பாக்டீரியாக்களையும் கட்டுப்படுத்துகிறது.
+FYM_COMPOST,PH_ACIDIC,2,Organic matter buffers soil reaction.,ಸಾವಯವ ಪದಾರ್ಥ ರಸಸಾರ ಸಮತೋಲನಗೊಳಿಸುತ್ತದೆ.,அங்ககப் பொருள் மண்ணின் கார-அமில நிலையைச் சமன்செய்கிறது.
+FYM_COMPOST,PH_ALKALINE,2,Organic matter improves nutrient availability in alkaline soils.,ಕ್ಷಾರೀಯ ಮಣ್ಣಿನಲ್ಲಿ ಪೋಷಕಾಂಶ ಲಭ್ಯತೆ ಸುಧಾರಿಸುತ್ತದೆ.,அங்ககப் பொருள் கார மண்ணில் ஊட்டச்சத்துக் கிடைப்பை மேம்படுத்துகிறது.
+GREEN_MANURE,PH_ALKALINE,2,Decomposing green manure releases organic acids.,ಕೊಳೆಯುವ ಹಸಿರೆಲೆ ಸಾವಯವ ಆಮ್ಲ ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ.,மட்கும் பசுந்தாள் உரம் அங்கக அமிலங்களை வெளியிடுகிறது.
+GYPSUM,PH_STRONG_ALKALINE,1,"pH above 8.5 suggests possible sodicity: confirm with a lab, then gypsum may be needed.",8.5ಕ್ಕಿಂತ ಹೆಚ್ಚು ರಸಸಾರ: ಪ್ರಯೋಗಾಲಯದಲ್ಲಿ ದೃಢಪಡಿಸಿ.,"pH 8.5-க்கு மேல் இருப்பது களர்தன்மைக்கான வாய்ப்பைக் காட்டுகிறது: ஆய்வகத்தில் உறுதிப்படுத்தவும், பின்னர் ஜிப்சம் தேவைப்படலாம்."
+SALINITY_MGMT,EC_SALINE,1,High salt content restricts water uptake by the crop.,ಹೆಚ್ಚು ಲವಣ ಬೆಳೆ ನೀರು ಹೀರಿಕೆ ತಡೆಯುತ್ತದೆ.,அதிக உப்புச் செறிவு பயிரின் நீர் உறிஞ்சுதலைத் தடுக்கிறது.
+MICRONUTRIENT_SHC,ZN_DEF,1,Zinc tested below the critical limit.,ಸತು ನಿರ್ಣಾಯಕ ಮಿತಿಗಿಂತ ಕಡಿಮೆ.,பரிசோதனையில் துத்தநாகம் முக்கிய வரம்புக்குக் கீழே உள்ளது.
+ZSB,ZN_DEF,2,May improve availability of zinc already in the soil.,ಮಣ್ಣಿನಲ್ಲಿರುವ ಸತು ಲಭ್ಯತೆ ಸುಧಾರಿಸಬಹುದು.,மண்ணில் ஏற்கனவே உள்ள துத்தநாகத்தின் கிடைப்பை மேம்படுத்தலாம்.
+MICRONUTRIENT_SHC,B_DEF,1,Boron tested below the critical limit.,ಬೋರಾನ್ ನಿರ್ಣಾಯಕ ಮಿತಿಗಿಂತ ಕಡಿಮೆ.,பரிசோதனையில் போரான் முக்கிய வரம்புக்குக் கீழே உள்ளது.
+MICRONUTRIENT_SHC,FE_DEF,1,Iron tested below the critical limit.,ಕಬ್ಬಿಣ ನಿರ್ಣಾಯಕ ಮಿತಿಗಿಂತ ಕಡಿಮೆ.,பரிசோதனையில் இரும்பு முக்கிய வரம்புக்குக் கீழே உள்ளது.
+MICRONUTRIENT_SHC,MN_DEF,1,Manganese tested below the critical limit.,ಮ್ಯಾಂಗನೀಸ್ ನಿರ್ಣಾಯಕ ಮಿತಿಗಿಂತ ಕಡಿಮೆ.,பரிசோதனையில் மாங்கனீசு முக்கிய வரம்புக்குக் கீழே உள்ளது.
+MICRONUTRIENT_SHC,CU_DEF,1,Copper tested below the critical limit.,ತಾಮ್ರ ನಿರ್ಣಾಯಕ ಮಿತಿಗಿಂತ ಕಡಿಮೆ.,பரிசோதனையில் தாமிரம் முக்கிய வரம்புக்குக் கீழே உள்ளது.
+MICRONUTRIENT_SHC,S_DEF,1,Sulphur tested below the critical limit.,ಗಂಧಕ ನಿರ್ಣಾಯಕ ಮಿತಿಗಿಂತ ಕಡಿಮೆ.,பரிசோதனையில் கந்தகம் முக்கிய வரம்புக்குக் கீழே உள்ளது.

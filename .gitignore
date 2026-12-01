@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/soilsense.db
+data/raw/*
+!data/raw/README.md
+bioinformatics/work/
+bioinformatics/refs/

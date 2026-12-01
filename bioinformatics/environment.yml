@@ -1,0 +1,13 @@
+# Bioinformatics environment (separate from the lightweight app environment).
+# Install QIIME 2 amplicon distribution first, per https://docs.qiime2.org, then:
+#   conda env update -n qiime2-amplicon -f environment.yml
+name: qiime2-amplicon
+channels: [conda-forge, bioconda]
+dependencies:
+  - sra-tools
+  - fastqc
+  - multiqc
+  - cutadapt
+  - pandas
+  - scipy
+  - matplotlib

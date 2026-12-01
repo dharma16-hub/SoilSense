@@ -1,0 +1,13 @@
+district,state,parameter,unit,n_samples,value_min,value_max,value_mean,pct_low,pct_medium,pct_high,rating,source_id,notes
+Villupuram,Tamil Nadu,ph,pH units,864,5.15,9.60,7.78,7.2,20.5,72.3,Mostly alkaline,S017,"pct_low = acidic, pct_medium = neutral, pct_high = alkaline"
+Villupuram,Tamil Nadu,ec,dS/m,864,0.01,0.98,0.23,,,,Non-saline,S017,"100% of samples non-saline"
+Villupuram,Tamil Nadu,oc,%,864,0.12,1.08,0.43,63.1,27.2,9.7,Low,S017,""
+Villupuram,Tamil Nadu,n,kg/ha,864,101,470,231,81.6,18.2,0.2,Low,S017,"Available nitrogen"
+Villupuram,Tamil Nadu,p,kg/ha,864,7,69,25.4,8.8,40.0,51.2,High,S017,"Olsen P. Bray P reported separately: 16-89 kg/ha, mean 34.9"
+Villupuram,Tamil Nadu,k,kg/ha,864,36,842,209,13.9,69.4,16.7,Medium,S017,"Available potassium"
+Villupuram,Tamil Nadu,s,mg/kg,864,0.7,98.0,24.8,21.3,7.3,71.4,High,S017,"pct columns = deficient / moderate / sufficient"
+Villupuram,Tamil Nadu,zn,mg/kg,864,0.02,6.32,0.74,86.2,8.2,5.6,Very low,S017,"DTPA. 86% deficient - the district's main micronutrient constraint"
+Villupuram,Tamil Nadu,fe,mg/kg,864,0.34,134.06,10.3,17.1,36.7,46.2,Adequate,S017,"DTPA"
+Villupuram,Tamil Nadu,cu,mg/kg,864,0.07,8.68,1.55,40.2,27.9,31.9,Marginal,S017,"DTPA"
+Villupuram,Tamil Nadu,mn,mg/kg,864,0.44,136.06,8.45,6.4,26.5,67.1,High,S017,"DTPA"
+Villupuram,Tamil Nadu,b,mg/kg,864,0.10,6.90,1.41,5.2,33.3,61.5,High,S017,"Hot-water soluble"
