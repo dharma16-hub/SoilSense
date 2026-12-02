@@ -14,10 +14,11 @@ It is Module B of SoilSense Bio: the published-context side, never linked to a f
 | Study | *Metagenomic insights reveal the impact of natural farming on soil nutrients, enzyme activities, microbial communities, and yield in turmeric cultivation.* BMC Plant Biology. doi:10.1186/s12870-025-07781-3 | confirmed (S016 in `data/seed/research_studies.csv`) |
 | Site | Sardarkrushinagar Dantiwada Agricultural University, Banaskantha, Gujarat | confirmed |
 | Season | June 2023 – January 2024, turmeric var. GNT-3 | from press summary; confirm in paper |
-| Design | 9 natural farming treatments vs 1 conventional (recommended fertiliser and pesticides) | from press summary; confirm in paper |
-| Inputs | Beejamrit, Jeevamrit, Ghanjeevamrit, wheat-straw mulch; the inputs were sequenced too | from press summary; confirm in paper |
-| Markers | 16S rRNA (bacteria) and ITS (fungi) amplicons | confirm primers and region from the methods |
-| Samples, platform, read length | — | to fill from the ENA run table (day 2) |
+| Design | Field soil: 9 treatments (T1–T9) × 4 replicates = 36 samples. Press summary says 9 natural farming treatments vs 1 conventional, so the control's identity is open | file names confirmed; treatment meanings open |
+| Inputs | Beejamrit, Jeevamrit, Ghanjeevamrit: 3 samples each, sequenced (file codes B1, J1, Gh1) | samples confirmed; code meanings assumed |
+| Other soils | Three groups of 3 (file codes CFS1, CFS4, NFS1) | open |
+| Markers | 16S rRNA V3–V4 (bacteria), ITS1 (fungi) | region confirmed; primer sequences open (paper refs 31, 32) |
+| Samples, platform, reads | 54 samples × 2 markers = 108 paired-end runs; Illumina NovaSeq 6000, 2 × 250; DNeasy PowerSoil Pro | confirmed (ENA + methods) |
 
 ## Questions
 
@@ -50,7 +51,7 @@ Run on [usegalaxy.eu](https://usegalaxy.eu) (free, server-side), statistics loca
 | # | Step | Tool | Output in this folder | Done |
 |---|---|---|---|---|
 | 1 | Plan and design | — | `README.md` | ✓ 3 Dec |
-| 2 | Sample metadata, primers, platform | ENA run table, paper methods | `sample_metadata.tsv`, `methods_from_paper.md` | |
+| 2 | Sample metadata, primers, platform | ENA run table, paper methods | `sample_metadata.tsv`, `runs.tsv`, `methods_from_paper.md` | ✓ 3 Dec (treatment meanings and primer sequences still open) |
 | 3 | Import and QC | Galaxy: ENA import, FastQC, MultiQC | `qc/` summary, read counts | |
 | 4 | Primer removal and denoising | Cutadapt; DADA2 (filterAndTrim, learnErrors, dada, mergePairs, removeBimeraDenovo) | `parameters.md` with a reason for every value | |
 | 5 | Taxonomy | DADA2 assignTaxonomy, SILVA 138 | `asv_table.tsv`, `taxonomy.tsv`, `read_tracking.tsv` | |
