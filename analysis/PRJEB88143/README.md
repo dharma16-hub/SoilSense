@@ -14,10 +14,10 @@ It is Module B of SoilSense Bio: the published-context side, never linked to a f
 | Study | *Metagenomic insights reveal the impact of natural farming on soil nutrients, enzyme activities, microbial communities, and yield in turmeric cultivation.* BMC Plant Biology. doi:10.1186/s12870-025-07781-3 | confirmed (S016 in `data/seed/research_studies.csv`) |
 | Site | Sardarkrushinagar Dantiwada Agricultural University, Banaskantha, Gujarat | confirmed |
 | Season | June 2023 – January 2024, turmeric var. GNT-3 | from press summary; confirm in paper |
-| Design | Field soil: 9 treatments (T1–T9) × 4 replicates = 36 samples. Press summary says 9 natural farming treatments vs 1 conventional, so the control's identity is open | file names confirmed; treatment meanings open |
+| Design | Natural farming: 3 × 3 factorial of wheat straw mulch (0, 5.0, 7.5 t/ha) × Ghanjeevamrit (2.5, 3.5, 4.0 t/ha), T1–T9 × 4 replicates = 36 soils. Conventional control (CFS): 6 soils outside the grid | confirmed (paper Table 1) |
 | Inputs | Beejamrit, Jeevamrit, Ghanjeevamrit: 3 samples each, sequenced (file codes B1, J1, Gh1) | samples confirmed; code meanings assumed |
-| Other soils | Three groups of 3 (file codes CFS1, CFS4, NFS1) | open |
-| Markers | 16S rRNA V3–V4 (bacteria), ITS1 (fungi) | region confirmed; primer sequences open (paper refs 31, 32) |
+| Other soils | CFS1, CFS4 (conventional, 3 each) and NFS1 (natural farming, 3) | system confirmed; suffixes open |
+| Markers | 16S rRNA V3–V4 (bacteria), ITS1 (fungi) | region confirmed; primer candidates from refs 31–32, to verify on reads |
 | Samples, platform, reads | 54 samples × 2 markers = 108 paired-end runs; Illumina NovaSeq 6000, 2 × 250; DNeasy PowerSoil Pro | confirmed (ENA + methods) |
 
 ## Questions
