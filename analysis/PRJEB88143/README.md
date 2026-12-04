@@ -17,7 +17,7 @@ It is Module B of SoilSense Bio: the published-context side, never linked to a f
 | Design | Natural farming: 3 × 3 factorial of wheat straw mulch (0, 5.0, 7.5 t/ha) × Ghanjeevamrit (2.5, 3.5, 4.0 t/ha), T1–T9 × 4 replicates = 36 soils. Conventional control (CFS): 6 soils outside the grid | confirmed (paper Table 1) |
 | Inputs | Beejamrit, Jeevamrit, Ghanjeevamrit: 3 samples each, sequenced (file codes B1, J1, Gh1) | samples confirmed; code meanings assumed |
 | Other soils | CFS1, CFS4 (conventional, 3 each) and NFS1 (natural farming, 3) | system confirmed; suffixes open |
-| Markers | 16S rRNA V3–V4 (bacteria), ITS1 (fungi) | region confirmed; primer candidates from refs 31–32, to verify on reads |
+| Markers | 16S rRNA V3–V4 (bacteria), ITS1 (fungi) | 16S primers confirmed on reads (Klindworth 341F/785R, still present); ITS primers to check |
 | Samples, platform, reads | 54 samples × 2 markers = 108 paired-end runs; Illumina NovaSeq 6000, 2 × 250; DNeasy PowerSoil Pro | confirmed (ENA + methods) |
 
 ## Questions
@@ -52,7 +52,7 @@ Run on [usegalaxy.eu](https://usegalaxy.eu) (free, server-side), statistics loca
 |---|---|---|---|---|
 | 1 | Plan and design | — | `README.md` | ✓ 3 Dec |
 | 2 | Sample metadata, primers, platform | ENA run table, paper methods | `sample_metadata.tsv`, `runs.tsv`, `methods_from_paper.md` | ✓ 3 Dec (treatment meanings and primer sequences still open) |
-| 3 | Import and QC | Galaxy: ENA import, FastQC, MultiQC | `qc/` summary, read counts | |
+| 3 | Import, primer check and QC | Galaxy: ENA import, dataset preview, FastQC, MultiQC | `parameters.md` (primers), `qc/` summary, read counts | primers confirmed 5 Dec; QC in progress |
 | 4 | Primer removal and denoising | Cutadapt; DADA2 (filterAndTrim, learnErrors, dada, mergePairs, removeBimeraDenovo) | `parameters.md` with a reason for every value | |
 | 5 | Taxonomy | DADA2 assignTaxonomy, SILVA 138 | `asv_table.tsv`, `taxonomy.tsv`, `read_tracking.tsv` | |
 | 6 | Community statistics | `05_diversity.py` | `results/` tables, figure 1 | |
