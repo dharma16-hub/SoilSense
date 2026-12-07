@@ -289,7 +289,7 @@ def page_practices(ss, kb):
         with st.expander(lang_mod.field(p, "name", L)):
             st.write(lang_mod.field(p, "summary", L))
             st.markdown(f"**{t('mechanism', L)}:** {lang_mod.field(p, 'mechanism', L)}")
-            st.markdown(f"**{t('how', L)}:** {lang_mod.field(p, "guidance", L)}")
+            st.markdown(f"**{t('how', L)}:** {lang_mod.field(p, 'guidance', L)}")
             st.markdown(f"**{t('cautions', L)}:** {lang_mod.field(p, 'cautions', L)}")
             orgs = kb.functions[kb.functions.practice_id == pid].merge(kb.microbes, on="microbe_id")
             if len(orgs):
