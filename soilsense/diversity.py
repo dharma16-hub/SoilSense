@@ -162,6 +162,53 @@ def permanova(dm: pd.DataFrame, groups: pd.Series, permutations: int = 999,
                 n=n, groups=int(a), stratified=blocks is not None)
 
 
+
+def _pcoa_coords(dm: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """All principal coordinates of a distance matrix, split into the axes with
+    positive and with negative eigenvalues (non-Euclidean distances such as
+    Bray-Curtis produce some negative ones)."""
+    d2 = dm.to_numpy(dtype=float) ** 2
+    n = d2.shape[0]
+    j = np.eye(n) - np.ones((n, n)) / n
+    g = -0.5 * j @ d2 @ j
+    vals, vecs = np.linalg.eigh(g)
+    tol = 1e-10 * max(1.0, np.abs(vals).max())
+    pos, neg = vals > tol, vals < -tol
+    return vecs[:, pos] * np.sqrt(vals[pos]), vecs[:, neg] * np.sqrt(-vals[neg])
+
+
+def betadisper(dm: pd.DataFrame, groups: pd.Series, permutations: int = 999,
+               seed: int = 42) -> dict:
+    """Homogeneity of multivariate dispersions (Anderson 2006; vegan::betadisper
+    with type = "centroid", then a permutation test of the ANOVA F).
+
+    PERMANOVA can report a "difference" that is only a difference in spread.
+    Run this alongside it: a significant result here means group spreads differ,
+    and a PERMANOVA difference must be read with that in mind.
+    """
+    labels = groups.loc[dm.index].to_numpy()
+    levels = np.unique(labels)
+    if len(levels) < 2 or len(labels) <= len(levels):
+        return dict(F=np.nan, p_value=np.nan, permutations=0, note="need >=2 groups and n > groups")
+    xp, xn = _pcoa_coords(dm)
+    z = np.empty(len(labels))
+    for lvl in levels:
+        idx = labels == lvl
+        dp = ((xp[idx] - xp[idx].mean(axis=0)) ** 2).sum(axis=1)
+        dn = ((xn[idx] - xn[idx].mean(axis=0)) ** 2).sum(axis=1) if xn.shape[1] else 0.0
+        z[idx] = np.sqrt(np.clip(dp - dn, 0, None))
+
+    def f_stat(lab):
+        return stats.f_oneway(*[z[lab == lvl] for lvl in levels]).statistic
+
+    f_obs = f_stat(labels)
+    rng = np.random.default_rng(seed)
+    perm = np.array([f_stat(rng.permutation(labels)) for _ in range(permutations)])
+    p = (np.sum(perm >= f_obs) + 1) / (permutations + 1)
+    return dict(F=float(f_obs), p_value=float(p), permutations=permutations,
+                distances=pd.Series(z, index=dm.index, name="distance_to_centroid"),
+                group_mean_distance={str(l): float(z[labels == l].mean()) for l in levels})
+
 # ---------------------------------------------------------------- taxonomy
 
 RANKS = ["domain", "phylum", "class", "order", "family", "genus", "species"]

@@ -337,3 +337,40 @@ def test_pipeline_paired_end_to_end(tmp_path):
         assert (tmp_path / f).exists()
     tt = pd.read_csv(tmp_path / "tracked_taxa.csv").set_index("taxon")
     assert tt.loc["Bacillus", "log2_fold_change"] > 0
+
+
+# ---------------------------------------------------------------- dispersion
+
+def _euclid(x: pd.DataFrame) -> pd.DataFrame:
+    from scipy.spatial.distance import pdist, squareform
+    return pd.DataFrame(squareform(pdist(x.to_numpy())), index=x.index, columns=x.index)
+
+
+def test_betadisper_matches_hand_calculation_for_euclidean_distances():
+    # With Euclidean distances, distance to centroid is plain distance to the group mean.
+    x = pd.DataFrame([[0, 0], [2, 0], [0, 2], [10, 10], [11, 10], [10, 12]],
+                     index=list("abcdef"), columns=["u", "v"], dtype=float)
+    g = pd.Series(["A"] * 3 + ["B"] * 3, index=x.index)
+    res = dv.betadisper(_euclid(x), g, 99)
+    for lvl in ("A", "B"):
+        sub = x[g == lvl]
+        hand = np.sqrt(((sub - sub.mean()) ** 2).sum(axis=1))
+        assert np.allclose(res["distances"][sub.index], hand)
+
+
+def test_betadisper_detects_unequal_spread_but_not_equal_spread():
+    rng = np.random.default_rng(7)
+    tight = rng.normal(0, 0.2, (12, 5))
+    wide = rng.normal(0, 2.0, (12, 5))
+    idx = [f"s{i}" for i in range(24)]
+    g = pd.Series(["tight"] * 12 + ["wide"] * 12, index=idx)
+    spread = dv.betadisper(_euclid(pd.DataFrame(np.vstack([tight, wide]), index=idx)), g, 199)
+    assert spread["p_value"] < 0.05
+    same = rng.normal(0, 1.0, (24, 5))
+    assert dv.betadisper(_euclid(pd.DataFrame(same, index=idx)), g, 199)["p_value"] > 0.05
+
+
+def test_betadisper_runs_on_bray_curtis():
+    t, g = _two_group_table(effect=False, seed=3)
+    res = dv.betadisper(dv.bray_curtis(t), g, 99)
+    assert 0 < res["p_value"] <= 1 and (res["distances"] >= 0).all()
