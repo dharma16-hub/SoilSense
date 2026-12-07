@@ -374,3 +374,41 @@ def test_betadisper_runs_on_bray_curtis():
     t, g = _two_group_table(effect=False, seed=3)
     res = dv.betadisper(dv.bray_curtis(t), g, 99)
     assert 0 < res["p_value"] <= 1 and (res["distances"] >= 0).all()
+
+
+# ---------------------------------------------------------------- factorial PERMANOVA
+
+def _factorial_table(effect_a: bool, effect_b: bool, seed: int = 11):
+    """3 x 3 design, 4 replicates per cell, like mulch x Ghanjeevamrit in PRJEB88143."""
+    rng = np.random.default_rng(seed)
+    rows, meta = [], []
+    for a in range(3):
+        for b in range(3):
+            for r in range(4):
+                lam = np.full(30, 20.0)
+                if effect_a:
+                    lam[a * 5:(a + 1) * 5] *= 4
+                if effect_b:
+                    lam[15 + b * 5:15 + (b + 1) * 5] *= 4
+                rows.append(rng.poisson(lam))
+                meta.append(dict(mulch=f"m{a}", dose=f"d{b}"))
+    idx = [f"s{i}" for i in range(36)]
+    return (pd.DataFrame(rows, index=idx, columns=[f"f{i}" for i in range(30)]),
+            pd.DataFrame(meta, index=idx))
+
+
+def test_permanova_terms_separates_the_two_factors():
+    t, md = _factorial_table(effect_a=True, effect_b=False)
+    res = dv.permanova_terms(dv.bray_curtis(t), md, ["mulch", "dose"], permutations=199).set_index("term")
+    assert res.loc["mulch", "p_value"] < 0.05
+    assert res.loc["dose", "p_value"] > 0.05
+    assert list(res.df) == [2, 2, 4, 27, 35]
+    assert np.isclose(res.loc[["mulch", "dose", "mulch:dose", "Residual"], "sum_sq"].sum(), res.loc["Total", "sum_sq"])
+
+
+def test_permanova_terms_agrees_with_one_way_permanova():
+    t, g = _two_group_table(effect=True)
+    dm = dv.bray_curtis(t)
+    one = dv.permanova(dm, g, 99)
+    multi = dv.permanova_terms(dm, g.to_frame("group"), ["group"], permutations=99)
+    assert np.isclose(multi.loc[0, "F"], one["pseudo_F"])

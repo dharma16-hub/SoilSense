@@ -163,6 +163,79 @@ def permanova(dm: pd.DataFrame, groups: pd.Series, permutations: int = 999,
 
 
 
+def _dummies(values: np.ndarray) -> np.ndarray:
+    levels = np.unique(values)
+    return (values[:, None] == levels[None, 1:]).astype(float)   # treatment coding, first level dropped
+
+
+def permanova_terms(dm: pd.DataFrame, metadata: pd.DataFrame, factors: list[str],
+                    interaction: bool = True, permutations: int = 999, seed: int = 42) -> pd.DataFrame:
+    """Multi-factor PERMANOVA with sequential (type I) sums of squares, like
+    vegan::adonis2(by = "terms"), for factorial designs such as
+    mulch x Ghanjeevamrit dose. Rows are permuted freely.
+
+    Sums of squares come from the Gower-centred matrix G and hat matrices:
+    SS(term) = tr(G (H_with - H_without)). For a balanced design the order of
+    factors does not change the result; for an unbalanced one it does, so the
+    order used is reported.
+    """
+    ids = dm.index
+    md = metadata.loc[ids]
+    d2 = dm.to_numpy(dtype=float) ** 2
+    n = len(ids)
+    j = np.eye(n) - np.ones((n, n)) / n
+    g = -0.5 * j @ d2 @ j
+
+    blocks: list[tuple[str, np.ndarray]] = []
+    for f in factors:
+        blocks.append((f, _dummies(md[f].astype(str).to_numpy())))
+    if interaction and len(factors) == 2:
+        a, b = blocks[0][1], blocks[1][1]
+        blocks.append((f"{factors[0]}:{factors[1]}",
+                       np.column_stack([a[:, i] * b[:, k] for i in range(a.shape[1]) for k in range(b.shape[1])])))
+
+    hats, dfs = [], []
+    x = np.ones((n, 1))
+    prev_rank = 1
+    for _, cols in blocks:
+        x = np.column_stack([x, cols])
+        rank = np.linalg.matrix_rank(x)
+        hats.append(x @ np.linalg.pinv(x))
+        dfs.append(rank - prev_rank)
+        prev_rank = rank
+    h0 = np.ones((n, n)) / n
+    df_res = n - prev_rank
+    if df_res <= 0:
+        raise ValueError("no residual degrees of freedom: too few samples for this model")
+
+    def table(gm):
+        ss, last = [], h0
+        for h in hats:
+            ss.append(np.trace(gm @ (h - last)))
+            last = h
+        return np.array(ss), np.trace(gm @ (np.eye(n) - hats[-1]))
+
+    ss, ss_res = table(g)
+    f_obs = (ss / np.array(dfs)) / (ss_res / df_res)
+    rng = np.random.default_rng(seed)
+    exceed = np.zeros(len(blocks))
+    for _ in range(permutations):
+        p = rng.permutation(n)
+        ssp, ssr = table(g[np.ix_(p, p)])
+        exceed += ((ssp / np.array(dfs)) / (ssr / df_res)) >= f_obs - 1e-12
+    total = np.trace(g)
+    out = pd.DataFrame({
+        "term": [name for name, _ in blocks] + ["Residual", "Total"],
+        "df": dfs + [df_res, n - 1],
+        "sum_sq": list(ss) + [ss_res, total],
+        "R2": list(ss / total) + [ss_res / total, 1.0],
+        "F": list(f_obs) + [np.nan, np.nan],
+        "p_value": list((exceed + 1) / (permutations + 1)) + [np.nan, np.nan],
+    })
+    out.attrs.update(permutations=permutations, order=list(factors), n=n)
+    return out
+
+
 def _pcoa_coords(dm: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     """All principal coordinates of a distance matrix, split into the axes with
     positive and with negative eigenvalues (non-Euclidean distances such as
