@@ -1,5 +1,7 @@
 # SoilSense Bio 🌱 — v3
 
+[![tests](https://github.com/dharma16-hub/SoilSense/actions/workflows/tests.yml/badge.svg)](https://github.com/dharma16-hub/SoilSense/actions/workflows/tests.yml)
+
 **Soil biological intelligence for Karnataka and Tamil Nadu.** Free, evidence-linked guidance on
 organic and biological soil practices, built on a farmer's own soil test, in **English, ಕನ್ನಡ and தமிழ்**.
 
@@ -29,13 +31,13 @@ Knowledgebase: 17 studies + 5 reference standards, 26 study results, 35 rules, 1
 - **District baselines** from published surveys (D-31) and the evidence review: microbial abundance
   and activity are supported, diversity is not established (D-27).
 - Databases made by older versions upgrade themselves on start-up.
-- 119 tests (from 37).
+- 129 tests (from 37), run on every push by GitHub Actions (Python 3.11 and 3.13).
 
 ## Quick start
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q -p no:cacheprovider     # 119 tests
+python -m pytest -q -p no:cacheprovider     # 129 tests
 streamlit run app.py
 ```
 

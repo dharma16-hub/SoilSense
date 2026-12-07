@@ -55,7 +55,7 @@ Run on [usegalaxy.eu](https://usegalaxy.eu) (free, server-side), statistics loca
 | 3 | Import, primer check and QC | Galaxy: ENA import, dataset preview, FastQC, MultiQC | `parameters.md` (primers), `qc/` summary, read counts | primers confirmed 5 Dec; QC in progress |
 | 4 | Primer removal and denoising | Cutadapt; DADA2 (filterAndTrim, learnErrors, dada, mergePairs, removeBimeraDenovo) | `parameters.md` with a reason for every value | |
 | 5 | Taxonomy | DADA2 assignTaxonomy, SILVA 138 | `asv_table.tsv`, `taxonomy.tsv`, `read_tracking.tsv` | |
-| 6 | Community statistics | `05_diversity.py` | `results/` tables, figure 1 | |
+| 6 | Community statistics | `stats_16S.py`: factorial PERMANOVA (mulch × Ghanjeevamrit) + betadisper within natural farming; natural vs conventional; input-borne share | `results/16S/` tables, `summary.md`, figure 1 | script written and tested on synthetic data 8 Dec; waiting for the ASV table |
 | 7 | Limitations and comparison with the paper | — | `FINDINGS.md` | |
 
 ## Provenance rules
