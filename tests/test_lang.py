@@ -301,3 +301,12 @@ def test_footer_shows_the_package_version_in_every_language():
     from soilsense import __version__
     for lc in lang.enabled():
         assert f"v{__version__}" in i18n.t("footer", lc).format(v=__version__)
+
+
+def test_tamil_uses_one_term_for_organic_carbon_and_copper():
+    # Drafts must not mix synonyms a reader could take for different things.
+    from soilsense import soil as _soil
+    assert _soil.param_name("oc", "ta") == "அங்கக கரிமம்"
+    rows = _rows("farming_practices") + _rows("practice_conditions")
+    text = " ".join(v for r in rows for k, v in r.items() if k.endswith("_ta"))
+    assert "கரிமக் கரிமம்" not in text and "தாமிரம்" not in text
