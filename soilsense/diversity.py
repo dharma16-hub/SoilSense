@@ -282,6 +282,43 @@ def betadisper(dm: pd.DataFrame, groups: pd.Series, permutations: int = 999,
                 distances=pd.Series(z, index=dm.index, name="distance_to_centroid"),
                 group_mean_distance={str(l): float(z[labels == l].mean()) for l in levels})
 
+
+# ---------------------------------------------------------------- inputs vs soil
+
+def input_overlap(table: pd.DataFrame, groups: pd.Series, input_group: str = "input",
+                  min_count: int = 2, min_input_samples: int = 1) -> pd.DataFrame:
+    """For every non-input sample, how much of its community is also found in
+    the applied inputs (e.g. Jeevamrit, Ghanjeevamrit).
+
+    An ASV counts as "input-borne" if it has at least `min_count` reads in at
+    least `min_input_samples` input samples. Returned per sample: ASVs observed,
+    input-borne ASVs observed, and the share of ASVs and of reads they make up.
+
+    Read this with care. Sharing is not origin: common soil and gut taxa will be
+    shared by any soil, so the conventional (no-input) soils are the baseline to
+    compare against. Amplicon data also cannot tell living cells from relic DNA,
+    so a high share in treated soil may partly be DNA carried in with the input.
+    """
+    g = groups.loc[table.index]
+    inputs = table[g == input_group]
+    if inputs.empty:
+        raise ValueError(f"no samples labelled {input_group!r}")
+    borne = ((inputs >= min_count).sum(axis=0) >= min_input_samples)
+    soil = table[g != input_group]
+    present = soil > 0
+    out = pd.DataFrame({
+        "group": g[soil.index],
+        "asvs": present.sum(axis=1),
+        "input_borne_asvs": present.loc[:, borne].sum(axis=1),
+        "reads": soil.sum(axis=1),
+        "input_borne_reads": soil.loc[:, borne].sum(axis=1),
+    })
+    out["share_of_asvs"] = out.input_borne_asvs / out.asvs.where(out.asvs > 0)
+    out["share_of_reads"] = out.input_borne_reads / out.reads.where(out.reads > 0)
+    out.attrs.update(input_borne_asvs=int(borne.sum()), min_count=min_count,
+                     min_input_samples=min_input_samples)
+    return out
+
 # ---------------------------------------------------------------- taxonomy
 
 RANKS = ["domain", "phylum", "class", "order", "family", "genus", "species"]

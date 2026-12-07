@@ -412,3 +412,32 @@ def test_permanova_terms_agrees_with_one_way_permanova():
     one = dv.permanova(dm, g, 99)
     multi = dv.permanova_terms(dm, g.to_frame("group"), ["group"], permutations=99)
     assert np.isclose(multi.loc[0, "F"], one["pseudo_F"])
+
+
+# ---------------------------------------------------------------- inputs vs soil
+
+def test_input_overlap_measures_input_borne_share_against_a_baseline():
+    rng = np.random.default_rng(5)
+    cols = [f"a{i}" for i in range(40)]            # a0-a9 live in the inputs only
+    def sample(input_dose):
+        lam = np.r_[np.full(10, 0.01), np.full(30, 30.0)]
+        lam[:10] += input_dose
+        return rng.poisson(lam)
+    rows = [rng.poisson(np.r_[np.full(10, 80.0), np.full(30, 0.01)]) for _ in range(3)]   # inputs
+    rows += [sample(40.0) for _ in range(6)]                                            # treated soil
+    rows += [sample(0.0) for _ in range(6)]                                             # conventional soil
+    idx = [f"s{i}" for i in range(15)]
+    t = pd.DataFrame(rows, index=idx, columns=cols)
+    g = pd.Series(["input"] * 3 + ["natural"] * 6 + ["conventional"] * 6, index=idx)
+    res = dv.input_overlap(t, g)
+    assert "input" not in set(res.group) and len(res) == 12
+    share = res.groupby("group").share_of_reads.mean()
+    assert share["natural"] > 0.2 > 0.02 > share["conventional"]
+    assert res.attrs["input_borne_asvs"] >= 10
+    assert ((res.share_of_asvs >= 0) & (res.share_of_asvs <= 1)).all()
+
+
+def test_input_overlap_needs_input_samples():
+    t, g = _two_group_table(effect=False)
+    with pytest.raises(ValueError):
+        dv.input_overlap(t, g, input_group="input")
