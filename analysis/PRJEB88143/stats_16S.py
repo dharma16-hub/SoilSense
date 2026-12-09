@@ -32,6 +32,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
+sys.path.insert(0, str(HERE))
 from soilsense import diversity as dv  # noqa: E402
 
 METADATA = HERE / "sample_metadata.tsv"
@@ -144,6 +145,9 @@ def run(table: pd.DataFrame, md: pd.DataFrame, depth: int | None, seed: int,
                   *[f"| {g} | {r['mean']:.3f} | {r['min']:.3f} | {r['max']:.3f} |" for g, r in share.iterrows()],
                   "", "Sharing is not origin, and amplicons count relic DNA: read against the conventional baseline."]
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    import figure1  # same folder; imported here so the statistics run without matplotlib issues
+    figure1.save(figure1.make_figure(rare, md, factorial, alpha.drop(columns=["group", "treatment",
+                 "mulch_t_ha", "ghanjeevamrit_t_ha"])), out)
     return dict(depth=depth, kept=len(rare), dropped=dropped, factorial=factorial, system=system,
                 dispersion=disp, overlap=overlap)
 

@@ -42,7 +42,7 @@ def test_stats_16S_runs_end_to_end(tmp_path):
     share = res["overlap"].groupby("group").share_of_reads.mean()
     assert share["natural"] > share["conventional"]
     for f in ("alpha_diversity.tsv", "alpha_tests.tsv", "permanova_within_natural.tsv",
-              "betadisper.tsv", "input_overlap.tsv", "summary.md"):
+              "betadisper.tsv", "input_overlap.tsv", "summary.md", "figure1.png", "figure1.svg"):
         assert (tmp_path / "out" / f).exists(), f
     assert "confounded" in (tmp_path / "out" / "summary.md").read_text()
 
@@ -56,3 +56,21 @@ def test_unknown_sample_names_are_refused(tmp_path):
         assert "not in sample_metadata" in str(e)
     else:
         raise AssertionError("unknown sample names were accepted")
+
+
+def test_figure1_draws_every_soil(tmp_path):
+    import figure1
+    md = stats_16S.load_metadata()
+    path = tmp_path / "seqtab.tsv"
+    _synthetic_seqtab(md).to_csv(path, sep="\t")
+    table = stats_16S.load_table(path, md)
+    soils = table[md.loc[table.index, "group"].isin(["natural", "conventional"])]
+    fig = figure1.make_figure(soils, md)
+    ax_a, ax_b = fig.axes
+    pts_a = sum(len(c.get_offsets()) for c in ax_a.collections)
+    pts_b = sum(len(c.get_offsets()) for c in ax_b.collections if hasattr(c, "get_offsets") and c.get_offsets().ndim == 2)
+    assert pts_a == 42                           # 36 natural farming + 6 conventional
+    assert pts_b >= 42
+    assert "Bray" in ax_a.get_title(loc="left") and ax_b.get_ylabel() == "Shannon diversity"
+    paths = figure1.save(fig, tmp_path / "fig")
+    assert all(p.exists() and p.stat().st_size > 1000 for p in paths)
