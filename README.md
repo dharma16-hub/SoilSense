@@ -81,7 +81,7 @@ DECISIONS.md            35 design decisions, their reasons and trade-offs
 ```
 
 ## Before field use
-- Verify the 11 records with `metadata_verified = 0` (DOIs, author lists, PRJEB88143 ↔ paper link).
+- Verify the 9 records with `metadata_verified = 0` (DOIs, author lists, PRJEB88143 ↔ paper link).
 - Agronomist sign-off on `reference_ranges.csv` and `practice_conditions.csv`.
 - Native-speaking agronomist review of all Kannada and Tamil text.
 - Tamil Nadu crop list and TNAU studies (the crop list is still Karnataka's).
