@@ -47,7 +47,50 @@ do, would silently discard every pair from taxa with longer inserts and bias the
 Confirm with `truncation.py` on the FastQC data of all 54 samples, and record the read-tracking
 table (pairs kept at each step); a merge rate far below ~80% means the lengths are wrong.
 
+## What was run on Galaxy (12–13 December 2026)
+
+All 54 16S samples were imported with fasterq-dump (54 read pairs, none failed; single-end and
+"other" outputs empty, as expected for paired data).
+
+### Cutadapt (Galaxy wrapper, paired collection)
+
+| Setting | Value | Reason |
+|---|---|---|
+| R1 5′ adapter (`-g`) | `CCTACGGGNGGCWGCAG` (341F) | Confirmed at base 1 of the reads on 5 Dec |
+| R2 5′ adapter (`-G`) | `GACTACHVGGGTATCTAATCC` (785R) | Confirmed at base 1 of the reads on 5 Dec |
+| IUPAC wildcards | matched (Cutadapt default) | N, W, H, V are degenerate primer positions |
+| Discard untrimmed reads | yes | A pair without the primer is off-target or junk |
+| Minimum length | 50 | Drops very short inserts (primer dimers seen in QC) |
+
+The planned 3′ adapter trim was dropped: adapter read-through occurred in at most ~2.4% of reads
+(very short inserts), and those pairs cannot merge, so DADA2 removes them anyway.
+
+### DADA2 filterAndTrim (Galaxy, DADA2 1.38.0)
+
+| Setting | Forward | Reverse | Reason |
+|---|---|---|---|
+| trimLeft / trimRight | 0 / 0 | 0 / 0 | Primers already removed by Cutadapt |
+| truncLen | 232 | 226 | Keeps 458 bases, ~31 overlap over the ~427-base insert (`truncation.py` gave 233/226; one base of margin so reads one base short are not discarded) |
+| maxEE | 2 | 2 | Quality control by expected errors, since there is no room to truncate tails |
+| maxN, minLen, minQ | 0, 20, 0 | 0, 20, 0 | Defaults |
+
+Spot check: ERR14822382 kept 94,586 of 107,240 pairs (88%); ERR14822424 kept 100,992 of
+127,644 (79%). The full read-tracking table will be added once the ASV table is built.
+
+### Error model (learnErrors, defaults): a known NovaSeq artefact
+
+The learned error curves are **not monotonic**. For most substitutions the fitted rate follows the
+observed points at low quality, then dips to about 10⁻⁵–10⁻⁶ near Q 30 and rises again at Q 37.
+Real error rates cannot rise with quality; the dip comes from NovaSeq's binned quality scores
+(only Q 11, 25 and 37 occur, as seen in the raw reads), which leave the loess fit unconstrained
+between the bins.
+
+Decision: proceed with the default model, because Galaxy's DADA2 wrapper offers no alternative
+error function, and record it. The artefact mainly affects calls of rare variants; community-level
+comparisons are expected to be robust, but this is an assumption. **Sensitivity check for later:**
+rerun `learnErrors` in R with a monotonic error function (the binned-quality modification
+discussed in DADA2 issue #1307) and compare ASV counts and PERMANOVA results.
+
 ## Still to set
 
 - ITS primers: check the ITS reads the same way before trimming (candidates in `methods_from_paper.md`).
-- maxEE and error-model choice: day 4, from the full MultiQC profiles and the learned error plots.
