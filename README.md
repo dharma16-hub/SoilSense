@@ -89,5 +89,5 @@ DECISIONS.md            35 design decisions, their reasons and trade-offs
 
 Not agronomic advice: consult your Krishi Vigyan Kendra, Soil Health Card or a qualified agronomist.
 
-Licence: code [MIT](LICENSE); knowledgebase in `data/seed/` [CC BY 4.0](data/seed/LICENSE). Cited studies remain their authors'.
+Licence: code [MIT](LICENSE); knowledgebase in `data/seed/` [CC BY-NC 4.0](data/seed/LICENSE) (free for research and teaching; commercial use by permission). Cited studies remain their authors'.
 Built by Dharmarajan Selvaraj, M.Sc. Bioinformatics, REVA University, Bengaluru, with substantial AI assistance.
