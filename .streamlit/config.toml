@@ -1,9 +1,10 @@
 [theme]
+# Matches the landing page in docs/: soil ink, paper background, leaf green for actions.
 base = "light"
-primaryColor = "#2a78d6"
-backgroundColor = "#f9f9f7"
-secondaryBackgroundColor = "#f0efec"
-textColor = "#0b0b0b"
+primaryColor = "#1b5e31"
+backgroundColor = "#fbf8f3"
+secondaryBackgroundColor = "#f1ebe1"
+textColor = "#241a12"
 
 [server]
 maxUploadSize = 10
