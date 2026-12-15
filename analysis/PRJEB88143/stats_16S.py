@@ -146,8 +146,9 @@ def run(table: pd.DataFrame, md: pd.DataFrame, depth: int | None, seed: int,
                   "", "Sharing is not origin, and amplicons count relic DNA: read against the conventional baseline."]
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     import figure1  # same folder; imported here so the statistics run without matplotlib issues
-    figure1.save(figure1.make_figure(rare, md, factorial, alpha.drop(columns=["group", "treatment",
-                 "mulch_t_ha", "ghanjeevamrit_t_ha"])), out)
+    a = alpha.drop(columns=["group", "treatment", "mulch_t_ha", "ghanjeevamrit_t_ha"])
+    figure1.save(figure1.make_figure(rare, md, factorial, a), out)
+    figure1.save_mobile(figure1.make_figure(rare, md, factorial, a, stacked=True), out)
     return dict(depth=depth, kept=len(rare), dropped=dropped, factorial=factorial, system=system,
                 dispersion=disp, overlap=overlap)
 

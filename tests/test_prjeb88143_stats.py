@@ -42,7 +42,8 @@ def test_stats_16S_runs_end_to_end(tmp_path):
     share = res["overlap"].groupby("group").share_of_reads.mean()
     assert share["natural"] > share["conventional"]
     for f in ("alpha_diversity.tsv", "alpha_tests.tsv", "permanova_within_natural.tsv",
-              "betadisper.tsv", "input_overlap.tsv", "summary.md", "figure1.png", "figure1.svg"):
+              "betadisper.tsv", "input_overlap.tsv", "summary.md", "figure1.png", "figure1.svg",
+              "figure1_mobile.png"):
         assert (tmp_path / "out" / f).exists(), f
     assert "confounded" in (tmp_path / "out" / "summary.md").read_text()
 

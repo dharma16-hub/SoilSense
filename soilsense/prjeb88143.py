@@ -48,7 +48,9 @@ def load(folder: Path = RESULTS) -> Results | None:
     if overlap.exists():
         ov = pd.read_csv(overlap, sep="\t", index_col=0)
         share.update(ov.groupby("group").share_of_reads.mean().to_dict())
-    fig = folder / "figure1.png"
+    fig = folder / "figure1_mobile.png"   # panels stacked: readable on a phone
+    if not fig.exists():
+        fig = folder / "figure1.png"
     return Results(
         depth=int(depth.group(1)), n_soils=int(soils.group(1)),
         mulch_r2=float(terms.loc["mulch_t_ha", "R2"]), mulch_p=float(terms.loc["mulch_t_ha", "p_value"]),

@@ -325,7 +325,8 @@ def show_prjeb88143(r, L):
                 f"3. {t('prj_inputs', L).format(nat=f'{100 * r.natural_input_share:.1f}', conv=f'{100 * r.conventional_input_share:.1f}')}")
     st.info(t("prj_meaning", L), icon="🌾")
     if r.figure is not None:
-        st.image(str(r.figure), caption=t("prj_figure_caption", L), use_container_width=True)
+        # A tall, narrow figure: capped width keeps it a readable column on a computer and fills a phone.
+        st.image(str(r.figure), caption=t("prj_figure_caption", L), width=460)
     st.markdown(f"[{t('prj_details', L)}]({prjeb88143.FINDINGS_URL})")
 
 

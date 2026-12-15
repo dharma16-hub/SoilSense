@@ -59,15 +59,23 @@ def _term_text(factorial: pd.DataFrame | None) -> str:
 
 
 def make_figure(rare: pd.DataFrame, md: pd.DataFrame, factorial: pd.DataFrame | None = None,
-                alpha: pd.DataFrame | None = None):
+                alpha: pd.DataFrame | None = None, stacked: bool = False):
     """rare: rarefied soils x ASVs (natural + conventional); md: metadata with
-    group, mulch_t_ha, ghanjeevamrit_t_ha. Returns the matplotlib figure."""
+    group, mulch_t_ha, ghanjeevamrit_t_ha. Returns the matplotlib figure.
+
+    stacked=True draws the panels one above the other, narrow and with larger
+    text, for phones (the app shows this version)."""
     md = md.loc[rare.index]
     coords, explained = dv.pcoa(dv.bray_curtis(rare), n_axes=2)
     if alpha is None:
         alpha = dv.alpha_diversity(rare)
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(10, 4.2), facecolor=SURFACE,
-                                     gridspec_kw=dict(width_ratios=[1.1, 1]))
+    if stacked:
+        fig, (ax_a, ax_b) = plt.subplots(2, 1, figsize=(4.6, 9.4), facecolor=SURFACE,
+                                         gridspec_kw=dict(height_ratios=[1.15, 1]))
+    else:
+        fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(10, 4.2), facecolor=SURFACE,
+                                         gridspec_kw=dict(width_ratios=[1.1, 1]))
+    small, base, title = (8, 9.5, 11) if stacked else (7, 9, 10)
 
     # ---- A: PCoA
     conv = md.group == "conventional"
@@ -79,19 +87,23 @@ def make_figure(rare: pd.DataFrame, md: pd.DataFrame, factorial: pd.DataFrame | 
             if sel.any():
                 ax_a.scatter(coords.loc[sel].iloc[:, 0], coords.loc[sel].iloc[:, 1], s=46, color=colour,
                              marker=marker, edgecolor=SURFACE, lw=0.8, zorder=3)
-    ax_a.set_xlabel(f"PCoA 1 ({explained[0] * 100:.1f}%)", color=INK2, fontsize=9)
-    ax_a.set_ylabel(f"PCoA 2 ({explained[1] * 100:.1f}%)", color=INK2, fontsize=9)
-    ax_a.set_title("A  Community composition (Bray–Curtis)", loc="left", fontsize=10, color=INK)
+    ax_a.set_xlabel(f"PCoA 1 ({explained[0] * 100:.1f}%)", color=INK2, fontsize=base)
+    ax_a.set_ylabel(f"PCoA 2 ({explained[1] * 100:.1f}%)", color=INK2, fontsize=base)
+    ax_a.set_title("A  Community composition (Bray–Curtis)", loc="left", fontsize=title, color=INK)
     handles = [plt.Line2D([], [], ls="", marker="o", color=c, label=f"Mulch {m} t/ha") for m, c in MULCH.items()]
     handles += [plt.Line2D([], [], ls="", marker=mk, color=INK2, label=f"Ghanjeevamrit {d} t/ha")
                 for d, mk in DOSE_MARKER.items()]
     handles += [plt.Line2D([], [], ls="", marker="o", markerfacecolor="none", color=CONVENTIONAL,
                            label="Conventional")]
-    ax_a.legend(handles=handles, frameon=False, fontsize=7, labelcolor=INK2, loc="center left",
-                bbox_to_anchor=(1.0, 0.5))
+    if stacked:
+        ax_a.legend(handles=handles, frameon=False, fontsize=small, labelcolor=INK2, loc="upper center",
+                    bbox_to_anchor=(0.5, -0.2), ncol=2, columnspacing=1.0, handletextpad=0.3)
+    else:
+        ax_a.legend(handles=handles, frameon=False, fontsize=small, labelcolor=INK2, loc="center left",
+                    bbox_to_anchor=(1.0, 0.5))
     text = _term_text(factorial)
     if text:
-        ax_a.text(0.02, 0.02, text, transform=ax_a.transAxes, fontsize=6.5, color=INK2, va="bottom",
+        ax_a.text(0.02, 0.02, text, transform=ax_a.transAxes, fontsize=small - 0.5, color=INK2, va="bottom",
                   bbox=dict(facecolor=SURFACE, edgecolor=GRID, boxstyle="round,pad=0.3"))
     _style(ax_a)
 
@@ -114,14 +126,26 @@ def make_figure(rare: pd.DataFrame, md: pd.DataFrame, factorial: pd.DataFrame | 
                          edgecolor=SURFACE, lw=0.6, zorder=3)
             if len(v):
                 ax_b.hlines(v.mean(), x - 0.08, x + 0.08, color=INK, lw=2, zorder=4)
-    ax_b.set_xticks(xticks, xlabels)
-    ax_b.set_ylabel("Shannon diversity", color=INK2, fontsize=9)
-    ax_b.set_title("B  Diversity by treatment (bars = means)", loc="left", fontsize=10, color=INK)
-    ax_b.set_xlabel("Within each mulch level (t/ha): Ghanjeevamrit 2.5 / 3.5 / 4.0 t/ha, left to right",
-                    fontsize=7, color=MUTED, labelpad=6)
+    ax_b.set_xticks(xticks, ["Conven-\ntional" if stacked else xlabels[0], *xlabels[1:]])
+    ax_b.set_ylabel("Shannon diversity", color=INK2, fontsize=base)
+    ax_b.set_title("B  Diversity by treatment (bars = means)", loc="left", fontsize=title, color=INK)
+    note = "Within each mulch level (t/ha): Ghanjeevamrit 2.5 / 3.5 / 4.0 t/ha, left to right"
+    ax_b.set_xlabel(note.replace(": ", ":\n") if stacked else note, fontsize=small, color=MUTED, labelpad=6)
     _style(ax_b)
+    if stacked:
+        for ax in (ax_a, ax_b):
+            ax.tick_params(labelsize=small)
     fig.tight_layout()
     return fig
+
+
+def save_mobile(fig, out: Path) -> Path:
+    """The stacked version, as one PNG for the app."""
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "figure1_mobile.png"
+    fig.savefig(path, dpi=200, facecolor=SURFACE, bbox_inches="tight")
+    plt.close(fig)
+    return path
 
 
 def save(fig, out: Path) -> list[Path]:
