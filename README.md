@@ -1,4 +1,4 @@
-# SoilSense Bio 🌱 — v3
+# SoilSense Bio 🌱 — v4
 
 [![tests](https://github.com/dharma16-hub/SoilSense/actions/workflows/tests.yml/badge.svg)](https://github.com/dharma16-hub/SoilSense/actions/workflows/tests.yml)
 
@@ -13,13 +13,22 @@ organic and biological soil practices, built on a farmer's own soil test, in **E
 | Module | Where | What it does |
 |---|---|---|
 | A · Soil Health Explorer | `soilsense/soil.py`, app → *My soil* | Classifies pH, EC, OC, N, P, K, S, Zn, Fe, Mn, Cu, B against sourced reference ranges; flags likely unit errors; status chart; district comparison from published surveys |
-| B · Microbiome Knowledge Explorer | `soilsense/diversity.py`, `bioinformatics/`, app → *Microbial research* | Functional-group catalogue, microbiome studies, public datasets; QIIME 2 pipeline + tested diversity statistics (re-analysis panel empty until the pipeline is run) |
+| B · Microbiome Knowledge Explorer | `soilsense/diversity.py`, `bioinformatics/`, app → *Microbial research* | Functional-group catalogue, microbiome studies, public datasets; Tested diversity statistics and our DADA2 re-analysis of the natural-farming trial PRJEB88143, shown in plain language |
 | C · Organic Farming Knowledgebase | `data/seed/farming_practices.csv`, app → *Organic practices* | 18 practices with mechanism, guidance, cautions, organisms and linked studies, in three languages |
 | D · Recommendation Engine | `soilsense/engine.py`, `data/seed/practice_conditions.csv` | Transparent rules: soil condition → crop- and system-compatible practice → graded evidence → applicability, limitations and named gaps |
 | E · Farmer Interface | `app.py`, `soilsense/i18n.py`, `soilsense/report.py` | Streamlit app in English, Kannada and Tamil; PDF (English) and HTML (English + Kannada) reports; anonymous use |
 
 Knowledgebase: 17 studies + 5 reference standards, 26 study results, 35 rules, 18 practices,
 14 organisms, 12 crops, 1 district profile (Villupuram, 864 samples). Engine `rules-0.2.0`.
+
+## New in v4
+
+- **Our own microbiome result in the app.** The *Microbial research* page shows the re-analysis of the public
+  natural-farming trial PRJEB88143 (16S, 42 soils): no detectable effect of mulch or Ghanjeevamrit dose on soil
+  bacteria; natural and conventional soils differ, but the comparison is confounded; no sign that brews seed the
+  soil. Every number is read from `analysis/PRJEB88143/results/16S/`, in English, Kannada and Tamil (D-36).
+- Full method, parameters and limits: [`analysis/PRJEB88143/FINDINGS.md`](analysis/PRJEB88143/FINDINGS.md).
+- 138 tests.
 
 ## New in v3
 
@@ -37,7 +46,7 @@ Knowledgebase: 17 studies + 5 reference standards, 26 study results, 35 rules, 1
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q -p no:cacheprovider     # 129 tests
+python -m pytest -q -p no:cacheprovider     # 138 tests
 streamlit run app.py
 ```
 

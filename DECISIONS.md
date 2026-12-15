@@ -1,4 +1,4 @@
-# Decision log — SoilSense Bio v3
+# Decision log — SoilSense Bio v4
 
 Each entry: **what was decided**, **why**, and **what it costs** (the trade-off). The decisions follow
 the project brief (“SoilSense Bio — Karnataka Soil Biological Intelligence Platform”). Where the build
@@ -319,6 +319,14 @@ departs from the brief, the entry says so.
   never gave.
 
 ---
+
+### D-36 The app shows our own re-analysis, read from its result files
+- **Decision.** The *Microbial research* page reports the PRJEB88143 16S re-analysis (15 Dec 2026). The page reads
+  every number from `analysis/PRJEB88143/results/16S/`; none is typed into the interface text.
+- **Why.** A re-run (for example the planned DADA2 error-model check) then updates the app without hand edits, so
+  the app cannot drift from the analysis. The null result on dose is shown as plainly as the positive one.
+- **What it costs.** One site and one season; the natural vs conventional contrast is confounded and says so. The
+  knowledgebase grades for mulch (B) and brews (C) are left unchanged: this study gives no reason to raise them.
 
 ## Departures from the brief, summarised
 
