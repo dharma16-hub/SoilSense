@@ -23,6 +23,15 @@ organic and biological soil practices, built on a farmer's own soil test, in **E
 Knowledgebase: 17 studies + 5 reference standards, 26 study results, 35 rules, 18 practices,
 14 organisms, 12 crops, 1 district profile (Villupuram, 864 samples). Engine `rules-0.2.0`.
 
+## New in v4.1
+
+- **A new look for reviewers and farmers alike:** the app's own header, colours and fonts (matching the
+  [project page](https://dharma16-hub.github.io/SoilSense/)); navigation as a journey across the top
+  (① My soil → ② My plan, research pages below); **See a sample report** opens a finished plan in one click;
+  evidence grades shown as badges (letter + word, one green ramp, never colour alone); every limit or caveat
+  in one recognisable style.
+- 165 tests.
+
 ## New in v4
 
 - **Our own microbiome result in the app.** The *Microbial research* page shows the re-analysis of the public
@@ -48,7 +57,7 @@ Knowledgebase: 17 studies + 5 reference standards, 26 study results, 35 rules, 1
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q -p no:cacheprovider     # 138 tests
+python -m pytest -q -p no:cacheprovider     # 165 tests
 streamlit run app.py
 ```
 

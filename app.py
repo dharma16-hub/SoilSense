@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from soilsense import __version__, charts, db, engine, prjeb88143, report, soil
+from soilsense import __version__, charts, db, engine, prjeb88143, report, soil, ui
 from soilsense import lang as lang_mod
 from soilsense import i18n
 from soilsense.i18n import t
@@ -19,6 +19,7 @@ from soilsense.i18n import t
 ROOT = Path(__file__).resolve().parent
 PROCESSED = ROOT / "data" / "processed"
 REPO_URL = "https://github.com/dharma16-hub/SoilSense"
+SITE_URL = "https://dharma16-hub.github.io/SoilSense/"
 
 DISTRICTS = ["Bagalkote", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bengaluru South",
              "Bidar", "Chamarajanagara", "Chikkaballapura", "Chikkamagaluru", "Chitradurga",
@@ -34,7 +35,7 @@ def system_code(profile: dict) -> str:
 EXAMPLE = dict(ph=6.2, ec=0.3, oc=0.45, n=230.0, p=18.0, k=150.0, zn=0.5, b=0.4)  # from project brief mock-up
 PAGES = ["nav_home", "nav_soil", "nav_plan", "nav_practices", "nav_microbes", "nav_data"]
 
-st.set_page_config(page_title="SoilSense Bio", page_icon="🌱", layout="centered")
+st.set_page_config(page_title="SoilSense Bio", page_icon="🌱", layout="centered", initial_sidebar_state="collapsed")
 
 
 # ---------------------------------------------------------------- data access
@@ -77,10 +78,23 @@ def page_home(ss, kb):
     st.title(t("app_title", L))
     st.caption(t("tagline", L))
     st.write(t("home_intro", L))
-    st.info(t("honesty_box", L), icon="🔬")
+    # Show, don't tell: one click to a finished plan (v4.1).
+    if st.button(t("sample_report", L), type="primary", use_container_width=True):
+        load_example(ss, kb)
+        ss.page = "nav_plan"
+        st.rerun()
+    st.caption(t("sample_report_help", L))
+    b1, b2 = st.columns(2)
+    if b1.button(t("start", L), use_container_width=True):
+        ss.page = "nav_soil"
+        st.rerun()
+    prj = prjeb88143.load()
+    if prj is not None and b2.button(t("see_result", L), use_container_width=True):
+        ss.page = "nav_microbes"
+        st.rerun()
+    st.markdown(ui.callout(t("honesty_box", L), L), unsafe_allow_html=True)
     con = get_db()
     n_ref = con.execute("SELECT COUNT(*) FROM soil_samples WHERE source='welllabs'").fetchone()[0]
-    prj = prjeb88143.load()
     metrics = [(t("metric_studies", L), int((kb.studies.evidence_grade != "REF").sum())),
                (t("metric_practices", L), len(kb.practices)),
                (t("metric_microbes", L), len(kb.microbes))]
@@ -90,16 +104,42 @@ def page_home(ss, kb):
         metrics.append((t("metric_welllabs", L), n_ref))
     for col, (label, value) in zip(st.columns(len(metrics)), metrics):
         col.metric(label, value)
-    b1, b2 = st.columns(2)
-    if b1.button(t("start", L), type="primary", use_container_width=True):
-        ss.page = "nav_soil"
-        st.rerun()
     if prj is not None:
         st.success(t("home_new", L), icon="🧬")
-        if b2.button(t("see_result", L), use_container_width=True):
-            ss.page = "nav_microbes"
-            st.rerun()
-    st.caption(f"{t('open_science', L)} [github.com/dharma16-hub/SoilSense]({REPO_URL})")
+
+
+def load_example(ss, kb):
+    """Fill the illustrative farm and compute its plan without saving anything."""
+    ss.soil_values = dict(EXAMPLE)
+    for p in soil.PARAM_META:                      # push values into the widgets' own state
+        st.session_state[f"in_{p}"] = EXAMPLE.get(p)
+    ss.profile.update(district="Chikkaballapura", crop_id="turmeric", illustrative=True)
+    analyse(ss, kb)
+
+
+def analyse(ss, kb) -> str | None:
+    """Classify ss.soil_values and build the plan; returns an error message or None.
+    Saves anonymously unless the values are the illustrative example."""
+    L = ss.lang
+    prof = ss.profile
+    try:
+        classified = soil.classify(ss.soil_values, kb.ranges)
+    except soil.ValidationError as err:
+        return str(err)
+    if not classified:
+        return t("soil_help", L)
+    conds = soil.conditions(classified)
+    result = engine.recommend(kb, conds, prof["crop_id"], system=system_code(prof))
+    if not prof.get("illustrative"):
+        con = get_db()
+        if ss.farmer_id is None:
+            ss.farmer_id = db.create_farmer(con, L, prof["district"])
+        sid = db.save_sample(con, ss.soil_values, farmer_id=ss.farmer_id, district=prof["district"],
+                             crop_id=prof["crop_id"], farming_system=prof["farming_system"])
+        db.save_recommendations(con, sid, result.recommendations, result.engine_version)
+        st.toast(t("saved", L))
+    ss.analysis = dict(classified=classified, conditions=conds, result=result)
+    return None
 
 
 def page_soil(ss, kb):
@@ -121,13 +161,10 @@ def page_soil(ss, kb):
     st.subheader(t("soil_values", L))
     st.caption(t("soil_help", L))
     if st.button(t("load_example", L)):
-        ss.soil_values = dict(EXAMPLE)
-        for p in soil.PARAM_META:                      # push values into the widgets' own state
-            st.session_state[f"in_{p}"] = EXAMPLE.get(p)
-        prof["illustrative"] = True
+        load_example(ss, kb)
         st.rerun()
     if prof.get("illustrative"):
-        st.warning(t("example_warning", L))
+        st.markdown(ui.callout(t("example_warning", L), L), unsafe_allow_html=True)
 
     vals = dict(ss.soil_values)
 
@@ -150,28 +187,14 @@ def page_soil(ss, kb):
         num(a, "mn", 0.1); num(b, "cu", 0.05); num(c, "b", 0.05)
 
     if st.button(t("analyse", L), type="primary"):
-        if vals != EXAMPLE:
+        entered = {k: v for k, v in vals.items() if v is not None}
+        if entered != EXAMPLE:   # blank boxes are None, so compare only what was entered
             prof["illustrative"] = False
-        ss.soil_values = {k: v for k, v in vals.items() if v is not None}
-        try:
-            classified = soil.classify(ss.soil_values, kb.ranges)
-        except soil.ValidationError as err:
-            st.error(str(err))
+        ss.soil_values = entered
+        error = analyse(ss, kb)
+        if error:
+            st.error(error)
             return
-        if not classified:
-            st.error(t("soil_help", L))
-            return
-        conds = soil.conditions(classified)
-        result = engine.recommend(kb, conds, prof["crop_id"], system=system_code(prof))
-        con = get_db()
-        if not prof.get("illustrative"):
-            if ss.farmer_id is None:
-                ss.farmer_id = db.create_farmer(con, L, prof["district"])
-            sid = db.save_sample(con, ss.soil_values, farmer_id=ss.farmer_id, district=prof["district"],
-                                 crop_id=prof["crop_id"], farming_system=prof["farming_system"])
-            db.save_recommendations(con, sid, result.recommendations, result.engine_version)
-            st.toast(t("saved", L))
-        ss.analysis = dict(classified=classified, conditions=conds, result=result)
 
     if ss.analysis:
         show_soil_report(ss, kb)
@@ -226,26 +249,29 @@ def page_plan(ss, kb):
     prof = ss.profile
     st.caption(t("plan_intro", L))
     if prof.get("illustrative"):
-        st.warning(t("example_warning", L))
+        st.markdown(ui.callout(t("example_warning", L), L), unsafe_allow_html=True)
     for _c, _en, _kn in res.notes:
         st.info(engine.condition_note(_c, L))
     if res.unaddressed:
-        st.warning(t("unaddressed", L) + " " + ", ".join(engine.condition_label(c, L) for c in res.unaddressed))
+        st.markdown(ui.callout(t("unaddressed", L) + " " + ", ".join(engine.condition_label(c, L)
+                                                                    for c in res.unaddressed), L),
+                    unsafe_allow_html=True)
 
     # D-26: a limitation the farmer's declared constraint cannot address is stated,
     # never silently dropped from the plan.
     if res.constrained:
-        st.warning(t("constrained_heading", L))
+        items = []
         for entry in res.constrained:
             label = engine.condition_label(entry["condition"], L)
             blocked = ", ".join(engine.practice_name(kb, p, L) for p in entry["excluded"])
             if entry["remaining"]:
                 left = ", ".join(engine.practice_name(kb, p, L) for p in entry["remaining"])
-                st.markdown(f"- **{label}** — {t('constrained_partial', L)} {left}. "
-                            f"*{t('constrained_excluded', L)} {blocked}.*")
+                items.append(f"**{label}**: {t('constrained_partial', L)} {left}. "
+                             f"{t('constrained_excluded', L)} {blocked}.")
             else:
-                st.markdown(f"- **{label}** — {t('constrained_none', L)} "
-                            f"*{t('constrained_excluded', L)} {blocked}.*")
+                items.append(f"**{label}**: {t('constrained_none', L)} {t('constrained_excluded', L)} {blocked}.")
+        st.markdown(f"**{t('constrained_heading', L)}**")
+        st.markdown(ui.callout(items, L), unsafe_allow_html=True)
 
     for i, rec in enumerate(res.recommendations, 1):
         name = rec.text("name", L) or rec.name_en
@@ -255,7 +281,10 @@ def page_plan(ss, kb):
             st.markdown(f"**{t('addresses', L)}:** " + ", ".join(engine.condition_label(c, L) for c in rec.conditions))
             st.markdown(f"**{t('why', L)}:** " + rec.why(L))
             st.markdown(f"**{t('how', L)}:** " + (rec.text("guidance", L) or rec.guidance_en))
-            st.markdown(f"**{t('evidence_strength', L)}:** " + rec.evidence_label_for(L))
+            st.markdown(f"**{t('evidence_strength', L)}:** "
+                        + ui.grade_badge(rec.best_grade, L, full=rec.evidence_label_for(L)),
+                        unsafe_allow_html=True)
+            st.caption(rec.evidence_label_for(L))
             st.markdown(f"**{t('applicability', L)}:** {rec.applicability_for(L)}")
             if rec.evidence:
                 st.markdown(f"**{t('evidence', L)}**")
@@ -274,9 +303,8 @@ def page_plan(ss, kb):
                 st.markdown(f"- {lim}")
 
     st.subheader(t("standing_limits", L))
-    for s in res.standing_limits_for(L):
-        st.markdown(f"- {s}")
-    st.info(t("consult", L))
+    st.markdown(ui.callout(list(res.standing_limits_for(L)), L), unsafe_allow_html=True)
+    st.markdown(ui.callout(t("consult", L), L, kind="note"), unsafe_allow_html=True)
 
     profile = dict(district=prof["district"], crop_name=crop_label(kb, prof["crop_id"], "en"),
                    crop_name_kn=crop_label(kb, prof["crop_id"], "kn"),
@@ -437,27 +465,48 @@ RENDER = {"nav_home": page_home, "nav_soil": page_soil, "nav_plan": page_plan,
           "nav_practices": page_practices, "nav_microbes": page_microbes, "nav_data": page_data}
 
 
+def nav(ss):
+    """Journey across the top: Home, then the two farmer steps; research pages on a quieter row."""
+    L = ss.lang
+    steps = [("nav_home", t("nav_home", L)), ("nav_soil", "① " + t("nav_soil", L)),
+             ("nav_plan", "② " + t("nav_plan", L))]
+    for col, (key, label) in zip(st.columns(len(steps)), steps):
+        if col.button(label, key=f"go_{key}", use_container_width=True,
+                      type="primary" if ss.page == key else "secondary"):
+            ss.page = key
+            st.rerun()
+    research = [("nav_practices", t("nav_practices", L)), ("nav_microbes", t("nav_microbes", L)),
+                ("nav_data", t("nav_data", L))]
+    st.caption(t("research", L))
+    for col, (key, label) in zip(st.columns(len(research)), research):
+        if col.button(label, key=f"go_{key}", use_container_width=True,
+                      type="primary" if ss.page == key else "secondary"):
+            ss.page = key
+            st.rerun()
+
+
 def main():
     ss = state()
     kb = get_kb()
-    with st.sidebar:
-        # Read from the registry rather than a hard-coded pair, so enabling a
-        # language in lang.LANGUAGES is all it takes to offer it (D-29, D-32).
-        codes = lang_mod.enabled()
-        if ss.lang not in codes:
-            ss.lang = lang_mod.DEFAULT
-        # The label names every language at once and the widget has a fixed key: a label taken from
-        # ss.lang was one click behind the choice (it showed ಭಾಷೆ after switching to English).
-        label = " · ".join(lang_mod.pick(i18n.STRINGS["language"], c) for c in codes)
-        ss.lang = st.radio(label, codes, index=codes.index(ss.lang),
-                           format_func=lambda c: lang_mod.LANGUAGES[c]["native_name"],
-                           horizontal=True, key="language_choice")
-        if not lang_mod.is_reviewed(ss.lang):
-            st.caption(t("draft_caption", ss.lang))
-        ss.page = st.radio(t("menu", ss.lang), PAGES, index=PAGES.index(ss.page), format_func=lambda k: t(k, ss.lang),
-                           label_visibility="collapsed")
-        st.caption(t("footer", ss.lang).format(v=__version__))
+    st.markdown(ui.CSS, unsafe_allow_html=True)
+    codes = lang_mod.enabled()
+    if ss.lang not in codes:
+        ss.lang = lang_mod.DEFAULT
+    left, right = st.columns([3, 2])
+    left.markdown(ui.brand(t("tagline", ss.lang)), unsafe_allow_html=True)
+    # The label names every language at once and the widget has a fixed key: a label taken from
+    # ss.lang was one click behind the choice (it showed ಭಾಷೆ after switching to English).
+    label = " · ".join(lang_mod.pick(i18n.STRINGS["language"], c) for c in codes)
+    ss.lang = right.radio(label, codes, index=codes.index(ss.lang),
+                          format_func=lambda c: lang_mod.LANGUAGES[c]["native_name"],
+                          horizontal=True, key="language_choice")
+    st.markdown(ui.strip(), unsafe_allow_html=True)
+    nav(ss)
+    if not lang_mod.is_reviewed(ss.lang):
+        st.caption(t("draft_caption", ss.lang))
     RENDER[ss.page](ss, kb)
+    st.markdown(ui.footer(__version__, REPO_URL, SITE_URL, t("footer", ss.lang).format(v=__version__)
+                          .split(" · v")[0]), unsafe_allow_html=True)
 
 
 if __name__ == "__main__":

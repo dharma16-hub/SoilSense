@@ -364,3 +364,13 @@ STRINGS.update({
         "ta": "திறந்த அறிவியல்: குறியீடு, தரவு மற்றும் பகுப்பாய்வின் ஒவ்வொரு படியும் GitHub-இல் உள்ளன."},
     "reproduce": {"en": "Reproduce this work", "kn": "ಈ ಕೆಲಸವನ್ನು ಪುನರಾವರ್ತಿಸಿ", "ta": "இந்த வேலையை மீண்டும் செய்யுங்கள்"},
 })
+
+# v4.1 navigation and home page (15 Dec 2026).
+STRINGS.update({
+    "research": {"en": "Research", "kn": "ಸಂಶೋಧನೆ", "ta": "ஆராய்ச்சி"},
+    "sample_report": {"en": "See a sample report", "kn": "ಮಾದರಿ ವರದಿ ನೋಡಿ", "ta": "மாதிரி அறிக்கையைப் பார்க்கவும்"},
+    "sample_report_help": {
+        "en": "One click: an illustrative farm (turmeric, Chikkaballapura) and its full, evidence-graded plan.",
+        "kn": "ಒಂದೇ ಕ್ಲಿಕ್: ಉದಾಹರಣೆ ಹೊಲ (ಅರಿಶಿನ, ಚಿಕ್ಕಬಳ್ಳಾಪುರ) ಮತ್ತು ಅದರ ಪುರಾವೆ-ದರ್ಜೆಯ ಪೂರ್ಣ ಯೋಜನೆ.",
+        "ta": "ஒரே சொடுக்கில்: ஒரு எடுத்துக்காட்டுப் பண்ணை (மஞ்சள், சிக்கபள்ளாப்பூர்) மற்றும் அதன் சான்று-தரப்படுத்தப்பட்ட முழுத் திட்டம்."},
+})
