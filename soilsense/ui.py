@@ -46,13 +46,13 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600
 CSS = f"""
 <style>
 @import url('{FONTS}');
-html, body, [class*="st-"], .stMarkdown, button, input, select, textarea {{
+html, body, .stApp, .stMarkdown, button, input, select, textarea {{
   font-family: Inter, "Noto Sans Kannada", "Noto Sans Tamil", system-ui, sans-serif; }}
-h1, h2, h3, .ss-brand {{ font-family: Fraunces, Georgia, "Noto Sans Kannada", "Noto Sans Tamil", serif !important;
-  letter-spacing: 0 !important; }}
+h1, h1 *, h2, h2 *, h3, h3 *, .ss-brand {{
+  font-family: Fraunces, Georgia, "Noto Sans Kannada", "Noto Sans Tamil", serif !important; letter-spacing: 0 !important; }}
 section[data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid="stSidebarCollapsedControl"] {{
   display: none !important; }}
-.block-container {{ padding-top: 1.2rem !important; }}
+.block-container {{ padding-top: 3.4rem !important; }}
 .ss-brand {{ font-size: 1.45rem; font-weight: 600; color: {SOIL}; line-height: 1.2; padding-top: .35rem; }}
 .ss-brand small {{ display: block; font-family: Inter, sans-serif; font-size: .78rem; font-weight: 400;
   color: {MUTED}; }}

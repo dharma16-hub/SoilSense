@@ -75,9 +75,8 @@ def crop_label(kb, crop_id, lang):
 
 def page_home(ss, kb):
     L = ss.lang
-    st.title(t("app_title", L))
-    st.caption(t("tagline", L))
-    st.write(t("home_intro", L))
+    # The header already carries the name and tagline; the page opens with what the app does.
+    st.markdown(f"### {t('home_intro', L)}")
     # Show, don't tell: one click to a finished plan (v4.1).
     if st.button(t("sample_report", L), type="primary", use_container_width=True):
         load_example(ss, kb)
