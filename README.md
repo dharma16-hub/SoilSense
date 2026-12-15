@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/dharma16-hub/SoilSense/actions/workflows/tests.yml/badge.svg)](https://github.com/dharma16-hub/SoilSense/actions/workflows/tests.yml)
 
-**▶ Try it live: [soilsense-bio-v4.streamlit.app](https://soilsense-bio-v4.streamlit.app)** (free, no sign-up)
+**▶ Try it live: [soilsense-bio-v4.streamlit.app](https://soilsense-bio-v4.streamlit.app)** (free, no sign-up) · **Project page: [dharma16-hub.github.io/SoilSense](https://dharma16-hub.github.io/SoilSense/)**
 
 **Soil biological intelligence for Karnataka and Tamil Nadu.** Free, evidence-linked guidance on
 organic and biological soil practices, built on a farmer's own soil test, in **English, ಕನ್ನಡ and தமிழ்**.
