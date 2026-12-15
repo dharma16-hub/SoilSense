@@ -18,6 +18,7 @@ from soilsense.i18n import t
 
 ROOT = Path(__file__).resolve().parent
 PROCESSED = ROOT / "data" / "processed"
+REPO_URL = "https://github.com/dharma16-hub/SoilSense"
 
 DISTRICTS = ["Bagalkote", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bengaluru South",
              "Bidar", "Chamarajanagara", "Chikkaballapura", "Chikkamagaluru", "Chitradurga",
@@ -79,15 +80,26 @@ def page_home(ss, kb):
     st.info(t("honesty_box", L), icon="🔬")
     con = get_db()
     n_ref = con.execute("SELECT COUNT(*) FROM soil_samples WHERE source='welllabs'").fetchone()[0]
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Studies" if L == "en" else "ಅಧ್ಯಯನಗಳು",
-              int((kb.studies.evidence_grade != "REF").sum()))
-    c2.metric("Practices" if L == "en" else "ಪದ್ಧತಿಗಳು", len(kb.practices))
-    c3.metric("Microbes" if L == "en" else "ಸೂಕ್ಷ್ಮಜೀವಿಗಳು", len(kb.microbes))
-    c4.metric("Karnataka soil samples" if L == "en" else "ಕರ್ನಾಟಕ ಮಣ್ಣು ಮಾದರಿಗಳು", n_ref)
-    if st.button(t("start", L), type="primary"):
+    prj = prjeb88143.load()
+    metrics = [(t("metric_studies", L), int((kb.studies.evidence_grade != "REF").sum())),
+               (t("metric_practices", L), len(kb.practices)),
+               (t("metric_microbes", L), len(kb.microbes))]
+    if prj is not None:
+        metrics.append((t("metric_soils_16s", L), prj.n_soils))
+    if n_ref:  # shown only once the WELL Labs file is imported; a 0 read as a broken app
+        metrics.append((t("metric_welllabs", L), n_ref))
+    for col, (label, value) in zip(st.columns(len(metrics)), metrics):
+        col.metric(label, value)
+    b1, b2 = st.columns(2)
+    if b1.button(t("start", L), type="primary", use_container_width=True):
         ss.page = "nav_soil"
         st.rerun()
+    if prj is not None:
+        st.success(t("home_new", L), icon="🧬")
+        if b2.button(t("see_result", L), use_container_width=True):
+            ss.page = "nav_microbes"
+            st.rerun()
+    st.caption(f"{t('open_science', L)} [github.com/dharma16-hub/SoilSense]({REPO_URL})")
 
 
 def page_soil(ss, kb):
@@ -335,6 +347,13 @@ def page_microbes(ss, kb):
     st.header(t("nav_microbes", L))
     st.info(t("microbes_intro", L), icon="🔬")
 
+    # Our own result first: it is what is new, and what a reviewer comes to see.
+    prj = prjeb88143.load()
+    if prj is not None:
+        st.subheader(t("our_analysis", L))
+        show_prjeb88143(prj, L)
+        st.divider()
+
     st.subheader(t("functional_groups", L))
     fg = kb.functions.merge(kb.microbes, on="microbe_id", how="left")
     fg["Practice"] = fg.practice_id.map(lambda x: engine.practice_name(kb, x, L) if isinstance(x, str) and x in kb.practices.index else "—")
@@ -354,13 +373,10 @@ def page_microbes(ss, kb):
     st.markdown(f"**{t('public_datasets', L)}**")
     st.dataframe(kb.datasets, hide_index=True, use_container_width=True)
 
-    st.subheader(t("our_analysis", L))
-    prj = prjeb88143.load()
-    if prj is not None:
-        show_prjeb88143(prj, L)
     alpha_f, pcoa_f, meta_f = PROCESSED / "alpha_diversity.csv", PROCESSED / "pcoa.csv", PROCESSED / "metadata.csv"
     if not (alpha_f.exists() and meta_f.exists()):
         if prj is None:
+            st.subheader(t("our_analysis", L))
             st.caption(t("no_analysis", L))
         return
     meta = pd.read_csv(meta_f, index_col=0)          # written by bioinformatics/05_diversity.py
@@ -405,6 +421,15 @@ def page_data(ss, kb):
         st.dataframe(df, hide_index=True)
     else:
         st.caption(t("welllabs_missing", L))
+    st.markdown(f"**{t('reproduce', L)}**")
+    tree = f"{REPO_URL}/blob/main"
+    st.markdown("\n".join([
+        f"- [Source code and tests]({REPO_URL})",
+        f"- [16S findings and limits]({tree}/analysis/PRJEB88143/FINDINGS.md)",
+        f"- [Every DADA2 parameter, with its reason]({tree}/analysis/PRJEB88143/parameters.md)",
+        f"- [Statistics script]({tree}/analysis/PRJEB88143/stats_16S.py)",
+        f"- [Decision log]({tree}/DECISIONS.md)",
+    ]))
     st.caption(t("engine_caption", L).format(v=engine.ENGINE_VERSION))
 
 

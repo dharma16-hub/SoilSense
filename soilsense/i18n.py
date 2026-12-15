@@ -343,3 +343,24 @@ STRINGS.update({
               "மூடாக்கு அளவின்படி பாக்டீரியா பன்முகத்தன்மை."},
     "prj_details": {"en": "Full method and limits", "kn": "ಪೂರ್ಣ ವಿಧಾನ ಮತ್ತು ಮಿತಿಗಳು", "ta": "முழு முறை மற்றும் வரம்புகள்"},
 })
+
+# Home page and Data page for reviewers (15 Dec 2026). The metric labels used to be English/Kannada only.
+STRINGS.update({
+    "metric_studies": {"en": "Studies", "kn": "ಅಧ್ಯಯನಗಳು", "ta": "ஆய்வுகள்"},
+    "metric_practices": {"en": "Practices", "kn": "ಪದ್ಧತಿಗಳು", "ta": "முறைகள்"},
+    "metric_microbes": {"en": "Microbes", "kn": "ಸೂಕ್ಷ್ಮಜೀವಿಗಳು", "ta": "நுண்ணுயிரிகள்"},
+    "metric_soils_16s": {"en": "Soils re-analysed (16S)", "kn": "ಮರುವಿಶ್ಲೇಷಿಸಿದ ಮಣ್ಣು ಮಾದರಿಗಳು (16S)",
+                         "ta": "மறுபகுப்பாய்வு செய்த மண் மாதிரிகள் (16S)"},
+    "metric_welllabs": {"en": "Karnataka soil samples", "kn": "ಕರ್ನಾಟಕ ಮಣ್ಣು ಮಾದರಿಗಳು",
+                        "ta": "கர்நாடக மண் மாதிரிகள்"},
+    "home_new": {
+        "en": "New in v4: our own re-analysis of soil DNA from a natural-farming field trial.",
+        "kn": "v4ನಲ್ಲಿ ಹೊಸದು: ನೈಸರ್ಗಿಕ ಕೃಷಿ ಕ್ಷೇತ್ರ ಪ್ರಯೋಗದ ಮಣ್ಣಿನ DNA ದತ್ತಾಂಶದ ನಮ್ಮದೇ ಮರುವಿಶ್ಲೇಷಣೆ.",
+        "ta": "v4-இல் புதியது: ஒரு இயற்கை வேளாண் வயல் சோதனையின் மண் DNA தரவின் எங்கள் சொந்த மறுபகுப்பாய்வு."},
+    "see_result": {"en": "See the result", "kn": "ಫಲಿತಾಂಶ ನೋಡಿ", "ta": "முடிவைப் பார்க்கவும்"},
+    "open_science": {
+        "en": "Open science: the code, the data and every analysis step are on GitHub.",
+        "kn": "ಮುಕ್ತ ವಿಜ್ಞಾನ: ಕೋಡ್, ದತ್ತಾಂಶ ಮತ್ತು ವಿಶ್ಲೇಷಣೆಯ ಪ್ರತಿಯೊಂದು ಹಂತ GitHub ನಲ್ಲಿವೆ.",
+        "ta": "திறந்த அறிவியல்: குறியீடு, தரவு மற்றும் பகுப்பாய்வின் ஒவ்வொரு படியும் GitHub-இல் உள்ளன."},
+    "reproduce": {"en": "Reproduce this work", "kn": "ಈ ಕೆಲಸವನ್ನು ಪುನರಾವರ್ತಿಸಿ", "ta": "இந்த வேலையை மீண்டும் செய்யுங்கள்"},
+})
