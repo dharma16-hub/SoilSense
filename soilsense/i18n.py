@@ -288,3 +288,58 @@ STRINGS.update({
     "footer": {"en": "Free · open science · v{v}", "kn": "ಉಚಿತ · ಮುಕ್ತ ವಿಜ್ಞಾನ · v{v}", "ta": "இலவசம் · திறந்த அறிவியல் · v{v}"},
     "menu": {"en": "Menu", "kn": "ಮೆನು", "ta": "பட்டியல்"},
 })
+
+# PRJEB88143 16S results on the Microbes page (15 Dec 2026). Kannada and Tamil are first drafts.
+STRINGS.update({
+    "prj_title": {
+        "en": "Natural-farming field trial (PRJEB88143): what the soil bacteria show",
+        "kn": "ನೈಸರ್ಗಿಕ ಕೃಷಿ ಕ್ಷೇತ್ರ ಪ್ರಯೋಗ (PRJEB88143): ಮಣ್ಣಿನ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಏನು ತೋರಿಸುತ್ತವೆ",
+        "ta": "இயற்கை வேளாண் வயல் சோதனை (PRJEB88143): மண் பாக்டீரியாக்கள் காட்டுவது"},
+    "prj_intro": {
+        "en": "We re-analysed public DNA sequencing data (16S, bacteria) from a natural-farming field trial: "
+              "{n} soils, each compared at {depth} DNA sequences.",
+        "kn": "ನೈಸರ್ಗಿಕ ಕೃಷಿ ಕ್ಷೇತ್ರ ಪ್ರಯೋಗದ ಸಾರ್ವಜನಿಕ DNA ಅನುಕ್ರಮ ದತ್ತಾಂಶವನ್ನು (16S, ಬ್ಯಾಕ್ಟೀರಿಯಾ) ನಾವು "
+              "ಮರುವಿಶ್ಲೇಷಿಸಿದ್ದೇವೆ: {n} ಮಣ್ಣಿನ ಮಾದರಿಗಳು, ಪ್ರತಿಯೊಂದನ್ನೂ {depth} DNA ಅನುಕ್ರಮಗಳಲ್ಲಿ ಹೋಲಿಸಲಾಗಿದೆ.",
+        "ta": "ஒரு இயற்கை வேளாண் வயல் சோதனையின் பொது DNA வரிசைமுறைத் தரவை (16S, பாக்டீரியா) நாங்கள் "
+              "மறுபகுப்பாய்வு செய்தோம்: {n} மண் மாதிரிகள், ஒவ்வொன்றும் {depth} DNA வரிசைகளில் ஒப்பிடப்பட்டது."},
+    "prj_dose": {
+        "en": "Mulch and Ghanjeevamrit doses did not change which bacteria live in the soil "
+              "(mulch p = {mp}, Ghanjeevamrit p = {gp}).",
+        "kn": "ಮಲ್ಚ್ (ಹೊದಿಕೆ) ಮತ್ತು ಘನಜೀವಾಮೃತದ ಪ್ರಮಾಣ ಮಣ್ಣಿನಲ್ಲಿ ವಾಸಿಸುವ ಬ್ಯಾಕ್ಟೀರಿಯಾವನ್ನು ಬದಲಾಯಿಸಲಿಲ್ಲ "
+              "(ಮಲ್ಚ್ p = {mp}, ಘನಜೀವಾಮೃತ p = {gp}).",
+        "ta": "மூடாக்கு மற்றும் கனஜீவாமிர்தத்தின் அளவு மண்ணில் வாழும் பாக்டீரியாக்களை மாற்றவில்லை "
+              "(மூடாக்கு p = {mp}, கனஜீவாமிர்தம் p = {gp})."},
+    "prj_system": {
+        "en": "Natural-farming soils had a clearly different bacterial community from conventional soils "
+              "(p = {sp}). But fertiliser, brews and mulch all differed between them, so we cannot say which caused it.",
+        "kn": "ನೈಸರ್ಗಿಕ ಕೃಷಿ ಮಣ್ಣಿನ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸಮುದಾಯ ರಾಸಾಯನಿಕ ಕೃಷಿ ಮಣ್ಣಿಗಿಂತ ಸ್ಪಷ್ಟವಾಗಿ ಭಿನ್ನವಾಗಿತ್ತು "
+              "(p = {sp}). ಆದರೆ ಗೊಬ್ಬರ, ದ್ರಾವಣಗಳು ಮತ್ತು ಮಲ್ಚ್ ಎಲ್ಲವೂ ಒಟ್ಟಿಗೆ ಬೇರೆಯಾಗಿದ್ದವು, ಆದ್ದರಿಂದ ಯಾವುದು "
+              "ಕಾರಣ ಎಂದು ಹೇಳಲಾಗದು.",
+        "ta": "இயற்கை வேளாண் மண்ணின் பாக்டீரியா சமூகம் இரசாயன வேளாண் மண்ணிலிருந்து தெளிவாக வேறுபட்டது "
+              "(p = {sp}). ஆனால் உரம், கரைசல்கள், மூடாக்கு அனைத்தும் ஒன்றாக வேறுபட்டதால், எது காரணம் என்று சொல்ல முடியாது."},
+    "prj_inputs": {
+        "en": "Bacteria also found in the brews made up {nat}% of soil DNA in natural-farming fields and {conv}% "
+              "in conventional fields that got no brews: no sign that the brews seed the soil.",
+        "kn": "ದ್ರಾವಣಗಳಲ್ಲೂ ಕಂಡುಬಂದ ಬ್ಯಾಕ್ಟೀರಿಯಾ ನೈಸರ್ಗಿಕ ಕೃಷಿ ಮಣ್ಣಿನ DNAಯ {nat}% ಮತ್ತು ದ್ರಾವಣ ಪಡೆಯದ ರಾಸಾಯನಿಕ "
+              "ಕೃಷಿ ಮಣ್ಣಿನ {conv}% ಇದ್ದವು: ದ್ರಾವಣಗಳು ಮಣ್ಣಿಗೆ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೇರಿಸುತ್ತವೆ ಎಂಬ ಸೂಚನೆ ಇಲ್ಲ.",
+        "ta": "கரைசல்களிலும் காணப்பட்ட பாக்டீரியாக்கள் இயற்கை வேளாண் மண் DNA-வில் {nat}% ஆகவும், கரைசல் பெறாத "
+              "இரசாயன வேளாண் மண்ணில் {conv}% ஆகவும் இருந்தன: கரைசல்கள் மண்ணில் பாக்டீரியாவைச் சேர்க்கின்றன என்பதற்கு அறிகுறி இல்லை."},
+    "prj_meaning": {
+        "en": "What this means for you: this is one field trial in one season. It does not show that more mulch or "
+              "Ghanjeevamrit changes soil bacteria. Other benefits, such as moisture and organic carbon, are graded "
+              "from other studies in this app.",
+        "kn": "ನಿಮಗೆ ಇದರ ಅರ್ಥ: ಇದು ಒಂದು ಹಂಗಾಮಿನ ಒಂದು ಕ್ಷೇತ್ರ ಪ್ರಯೋಗ ಮಾತ್ರ. ಹೆಚ್ಚು ಮಲ್ಚ್ ಅಥವಾ ಘನಜೀವಾಮೃತ ಮಣ್ಣಿನ "
+              "ಬ್ಯಾಕ್ಟೀರಿಯಾವನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ ಎಂದು ಇದು ತೋರಿಸುವುದಿಲ್ಲ. ತೇವಾಂಶ, ಸಾವಯವ ಇಂಗಾಲದಂತಹ ಇತರ ಪ್ರಯೋಜನಗಳನ್ನು "
+              "ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಬೇರೆ ಅಧ್ಯಯನಗಳ ಆಧಾರದ ಮೇಲೆ ದರ್ಜೆ ನೀಡಲಾಗಿದೆ.",
+        "ta": "உங்களுக்கு இதன் பொருள்: இது ஒரு பருவத்தின் ஒரு வயல் சோதனை மட்டுமே. அதிக மூடாக்கு அல்லது "
+              "கனஜீவாமிர்தம் மண் பாக்டீரியாவை மாற்றும் என்று இது காட்டவில்லை. ஈரப்பதம், அங்கக கரிமம் போன்ற பிற "
+              "நன்மைகள் இந்தச் செயலியில் வேறு ஆய்வுகளின் அடிப்படையில் தரப்படுத்தப்படுகின்றன."},
+    "prj_figure_caption": {
+        "en": "Left: each dot is one soil; dots close together have similar bacteria. Right: bacterial diversity "
+              "by mulch level.",
+        "kn": "ಎಡ: ಪ್ರತಿ ಚುಕ್ಕೆ ಒಂದು ಮಣ್ಣಿನ ಮಾದರಿ; ಹತ್ತಿರದ ಚುಕ್ಕೆಗಳಲ್ಲಿ ಹೋಲುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ. ಬಲ: ಮಲ್ಚ್ ಮಟ್ಟದ "
+              "ಪ್ರಕಾರ ಬ್ಯಾಕ್ಟೀರಿಯಾ ವೈವಿಧ್ಯ.",
+        "ta": "இடது: ஒவ்வொரு புள்ளியும் ஒரு மண் மாதிரி; அருகிலுள்ள புள்ளிகளில் ஒத்த பாக்டீரியாக்கள். வலது: "
+              "மூடாக்கு அளவின்படி பாக்டீரியா பன்முகத்தன்மை."},
+    "prj_details": {"en": "Full method and limits", "kn": "ಪೂರ್ಣ ವಿಧಾನ ಮತ್ತು ಮಿತಿಗಳು", "ta": "முழு முறை மற்றும் வரம்புகள்"},
+})

@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from soilsense import __version__, charts, db, engine, report, soil
+from soilsense import __version__, charts, db, engine, prjeb88143, report, soil
 from soilsense import lang as lang_mod
 from soilsense.i18n import t
 
@@ -310,6 +310,24 @@ def _scope(value, lang):
     return t(f"scope_{value}", lang) if value in ("direct", "indirect") else value
 
 
+def _p(value: float) -> str:
+    """A permutation p-value for farmers: two decimals, or the floor of 999 permutations."""
+    return "0.001" if value <= 0.001 else f"{value:.2f}"
+
+
+def show_prjeb88143(r, L):
+    """Headline 16S results of the natural-farming trial, every number read from results/16S/."""
+    st.markdown(f"#### {t('prj_title', L)}")
+    st.write(t("prj_intro", L).format(n=r.n_soils, depth=f"{r.depth:,}"))
+    st.markdown(f"1. {t('prj_dose', L).format(mp=_p(r.mulch_p), gp=_p(r.ghan_p))}\n"
+                f"2. {t('prj_system', L).format(sp=_p(r.system_p))}\n"
+                f"3. {t('prj_inputs', L).format(nat=f'{100 * r.natural_input_share:.1f}', conv=f'{100 * r.conventional_input_share:.1f}')}")
+    st.info(t("prj_meaning", L), icon="🌾")
+    if r.figure is not None:
+        st.image(str(r.figure), caption=t("prj_figure_caption", L), use_container_width=True)
+    st.markdown(f"[{t('prj_details', L)}]({prjeb88143.FINDINGS_URL})")
+
+
 def page_microbes(ss, kb):
     L = ss.lang
     st.header(t("nav_microbes", L))
@@ -335,9 +353,13 @@ def page_microbes(ss, kb):
     st.dataframe(kb.datasets, hide_index=True, use_container_width=True)
 
     st.subheader(t("our_analysis", L))
+    prj = prjeb88143.load()
+    if prj is not None:
+        show_prjeb88143(prj, L)
     alpha_f, pcoa_f, meta_f = PROCESSED / "alpha_diversity.csv", PROCESSED / "pcoa.csv", PROCESSED / "metadata.csv"
     if not (alpha_f.exists() and meta_f.exists()):
-        st.caption(t("no_analysis", L))
+        if prj is None:
+            st.caption(t("no_analysis", L))
         return
     meta = pd.read_csv(meta_f, index_col=0)          # written by bioinformatics/05_diversity.py
     groups = meta["group"].astype(str)
