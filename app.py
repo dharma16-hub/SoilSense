@@ -13,6 +13,7 @@ import streamlit as st
 
 from soilsense import __version__, charts, db, engine, prjeb88143, report, soil
 from soilsense import lang as lang_mod
+from soilsense import i18n
 from soilsense.i18n import t
 
 ROOT = Path(__file__).resolve().parent
@@ -419,9 +420,12 @@ def main():
         codes = lang_mod.enabled()
         if ss.lang not in codes:
             ss.lang = lang_mod.DEFAULT
-        ss.lang = st.radio(t("language", ss.lang), codes, index=codes.index(ss.lang),
+        # The label names every language at once and the widget has a fixed key: a label taken from
+        # ss.lang was one click behind the choice (it showed ಭಾಷೆ after switching to English).
+        label = " · ".join(lang_mod.pick(i18n.STRINGS["language"], c) for c in codes)
+        ss.lang = st.radio(label, codes, index=codes.index(ss.lang),
                            format_func=lambda c: lang_mod.LANGUAGES[c]["native_name"],
-                           horizontal=True)
+                           horizontal=True, key="language_choice")
         if not lang_mod.is_reviewed(ss.lang):
             st.caption(t("draft_caption", ss.lang))
         ss.page = st.radio(t("menu", ss.lang), PAGES, index=PAGES.index(ss.page), format_func=lambda k: t(k, ss.lang),
