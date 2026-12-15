@@ -1,0 +1,10 @@
+comparison	metric	test	statistic	p_value
+natural vs conventional	observed_features	Mann-Whitney U	93.0	0.6108975852236442
+within natural: mulch_t_ha	observed_features	Kruskal-Wallis	2.324324324324323	0.31280910516146726
+within natural: ghanjeevamrit_t_ha	observed_features	Kruskal-Wallis	0.7342342342342363	0.6927285099273006
+natural vs conventional	shannon	Mann-Whitney U	60.0	0.08806840385787752
+within natural: mulch_t_ha	shannon	Kruskal-Wallis	3.7582582582582518	0.15272304991536645
+within natural: ghanjeevamrit_t_ha	shannon	Kruskal-Wallis	0.4609609609609322	0.7941519363151761
+natural vs conventional	pielou	Mann-Whitney U	17.0	0.00030386294827886614
+within natural: mulch_t_ha	pielou	Kruskal-Wallis	4.118618618618626	0.1275420315735082
+within natural: ghanjeevamrit_t_ha	pielou	Kruskal-Wallis	0.5420420420420413	0.7626004655961564

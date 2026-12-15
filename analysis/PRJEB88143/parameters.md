@@ -91,6 +91,20 @@ comparisons are expected to be robust, but this is an assumption. **Sensitivity 
 rerun `learnErrors` in R with a monotonic error function (the binned-quality modification
 discussed in DADA2 issue #1307) and compare ASV counts and PERMANOVA results.
 
+### Merging, chimeras and taxonomy (13–15 December 2026)
+
+| Step (Galaxy) | Setting | Reason |
+|---|---|---|
+| mergePairs | defaults (minOverlap 12, maxMismatch 0) | Truncation left ~31 bases of overlap |
+| makeSequenceTable | — | Lengths bimodal at ~402–408 and ~422–428 bases, few elsewhere; no length filter applied |
+| removeBimeraDenovo | method "consensus" | DADA2 default for per-sample inference; ran ~9 h |
+| assignTaxonomy | SILVA 138, minBoot 50, no species, seed 42 | Standard 16S reference; 50 is DADA2's default bootstrap cut-off |
+
+Result: 58,353 ASVs, 8,549,230 reads in 54 samples (38,997 to 459,049 per sample).
+SILVA assigned a phylum to 96.6% of ASVs and a genus to 39.7%. Tables are committed
+gzipped as `asv_table.tsv.gz` (ASVs × samples, rows named by sequence) and `taxonomy.tsv.gz`.
+A per-step read-tracking table was not exported from Galaxy; it remains to do.
+
 ## Still to set
 
 - ITS primers: check the ITS reads the same way before trimming (candidates in `methods_from_paper.md`).
