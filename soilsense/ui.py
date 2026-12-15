@@ -58,6 +58,7 @@ section[data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid
   color: {MUTED}; }}
 .ss-strip {{ height: 6px; border-radius: 3px; margin: .2rem 0 .8rem;
   background: linear-gradient(90deg, {SOIL} 0 70%, {CLAY} 70% 85%, {LEAF} 85%); }}
+.ss-lead {{ font-size: 1.18rem; line-height: 1.55; color: {INK}; margin: .4rem 0 1.1rem; }}
 .ss-num {{ font-family: "JetBrains Mono", ui-monospace, monospace; }}
 .ss-callout {{ border-left: 4px solid {CLAY}; background: #fff; border-radius: 10px;
   padding: .75rem 1rem; margin: .5rem 0 1rem; color: {INK}; border-top: 1px solid {LINE};

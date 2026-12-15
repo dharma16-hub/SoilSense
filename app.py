@@ -6,6 +6,7 @@ Run:  streamlit run app.py
 """
 from __future__ import annotations
 
+import html
 from pathlib import Path
 
 import pandas as pd
@@ -76,7 +77,7 @@ def crop_label(kb, crop_id, lang):
 def page_home(ss, kb):
     L = ss.lang
     # The header already carries the name and tagline; the page opens with what the app does.
-    st.markdown(f"### {t('home_intro', L)}")
+    st.markdown(f'<p class="ss-lead">{html.escape(t("home_intro", L))}</p>', unsafe_allow_html=True)
     # Show, don't tell: one click to a finished plan (v4.1).
     if st.button(t("sample_report", L), type="primary", use_container_width=True):
         load_example(ss, kb)
